@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamil Tejada - Portafolio Web</title>
+    
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="icon" href="assets/images/logo.png">
+
+
+</head>
+<body>
+
+    
+
+    <!--1.Nav-->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">&lt;Yamil<span class="text-primary">.</span>dev&gt;</a>
+            
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre Mí</a>
+                <a href="#skills">Skills</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto" class="gradient-button">Hablemos</a>
+            </div>
+
+            <button class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+        </div>
+
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#inicio" onclick="closeMenu()">Inicio</a>
+            <a href="#sobre-mi" onclick="closeMenu()">Sobre Mí</a>
+            <a href="#skills" onclick="closeMenu()">Skills</a>
+            <a href="#proyectos" onclick="closeMenu()">Proyectos</a>
+            <a href="#contacto" class="gradient-button" onclick="closeMenu()">Hablemos</a>
+        </div>
+    </nav>
+
+
+    <!-- 2.Hero Section -->
+    <section id="inicio" class="hero">
+        <!-- Blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+
+        <div class="container hero-grid">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <span class="status-badge">Open to Work / Freelance</span>
+                <h1 class="hero-title">
+                    Hola, soy <span class="text-gradient">Yamil</span>
+                </h1>
+                <h2 class="hero-subtitle">
+                    Transformo ideas en <span id="typewriter" class="typewriter"></span>
+                </h2>
+                
+                <p class="text-muted hero-desc">
+                    Estudiante de Ingeniería de Software (UPC) creando interfaces que la gente disfruta usar. Especialista en Desarrollo Web enfocado en la experiencia de usuario (UX/UI).
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#proyectos" class="btn btn-white">
+                        Ver Proyectos <i class="fas fa-arrow-right icon-spacer"></i>
+                    </a>
+                    <a href="#contacto" class="btn btn-outline">
+                        Descargar CV
+                    </a>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://github.com/YamilTejada" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/yamiltejada/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            
+            <div class="hero-img-container" data-aos="fade-left" data-aos-duration="1200">
+                <div class="hero-img-wrapper">
+                    <img src="assets/images/imgYamil.png" 
+                         alt="Yamil Avatar" 
+                         class="hero-img">
+                    
+                    <div class="glass floating-card">
+                        <div class="float-icon-box">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <p class="float-label">Enfoque</p>
+                            <p class="float-value">Frontend & UX/UI</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- 3.Sobre Mí Section -->
+   <section id="sobre-mi" class="bg-dark">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Sobre <span class="text-gradient">Mí</span></h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text-col" data-aos="fade-right">
+                    <h3 class="about-heading">Desarrollador Web & Futuro Ingeniero</h3>
+                    <p class="text-muted mb-4">
+                        ¡Hola! Mi nombre es Yamil Jared Tejada Pumacayo y tengo 20 años. Soy estudiante del 4to ciclo de Ingeniería de Software en la UPC y un apasionado por crear cosas que no solo funcionen, sino que también se vean bien.
+                    </p>
+                    <p class="text-muted mb-6">
+                        Creo firmemente que la tecnología debe ser intuitiva y fácil para todos. Más allá de lo técnico, soy alguien que disfruta trabajar con personas, siempre con buena actitud y muchas ganas de aprender. Me defiendo bien en inglés (B2) y estoy buscando esa primera oportunidad para poner en práctica todo mi potencial y seguir creciendo junto a un gran equipo.
+                    </p>
+                    
+                    <div class="about-stats">
+                        <div>
+                            <h4 class="stat-number text-primary">B2</h4>
+                            <p class="stat-label">Nivel Inglés</p>
+                        </div>
+                        <div>
+                            <h4 class="stat-number text-secondary">4°</h4>
+                            <p class="stat-label">Ciclo UPC</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="features-grid about-features-col" data-aos="fade-left">
+                    <div class="glass feature-card">
+                        <i class="fas fa-brain feature-icon text-primary"></i>
+                        <h4 class="font-bold">Autodidacta</h4>
+                    </div>
+                    <div class="glass feature-card">
+                        <i class="fas fa-users feature-icon text-secondary"></i>
+                        <h4 class="font-bold">Trabajo en Equipo</h4>
+                    </div>
+                    <div class="glass feature-card">
+                        <i class="fas fa-comments feature-icon text-accent-1"></i>
+                        <h4 class="font-bold">Comunicativo</h4>
+                    </div>
+                    <div class="glass feature-card">
+                        <i class="fas fa-laptop-code feature-icon text-accent-2"></i>
+                        <h4 class="font-bold">Frontend Dev</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4.Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Mis <span class="text-gradient">Habilidades</span></h2>
+                <p class="text-muted">El arsenal técnico con el que construyo.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fab fa-html5 skill-icon" style="color: #e34c26;"></i>
+                    <h3>HTML5</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fab fa-css3-alt skill-icon" style="color: #264de4;"></i>
+                    <h3>CSS3</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fab fa-js skill-icon" style="color: #f0db4f;"></i>
+                    <h3>JavaScript</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="250">
+                    <i class="fab fa-react skill-icon" style="color: #61dbfb;"></i>
+                    <h3>React</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-wind skill-icon" style="color: #38bdf8;"></i>
+                    <h3>Tailwind CSS</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fab fa-figma skill-icon" style="color: #f24e1e;"></i>
+                    <h3>Figma</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="350">
+                    <i class="fab fa-git-alt skill-icon" style="color: #f1502f;"></i>
+                    <h3>Git / GitHub</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="450">
+                    <i class="fas fa-file-code skill-icon" style="color: #00599C;"></i>
+                    <h3>C++</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="500">
+                    <i class="fab fa-python skill-icon" style="color: #3776ab;"></i>
+                    <h3>Python</h3>
+                </div>
+                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="550">
+                    <i class="fas fa-database skill-icon" style="color: #336791;"></i>
+                    <h3>PostgreSQL</h3>
+                </div>
+                
+            </div>
+            
+            <div class="progress-bars" data-aos="fade-up">
+                <div>
+                    <h3 class="progress-section-title">
+                        <i class="fas fa-pencil-ruler text-primary"></i> Enfoque UX/UI
+                    </h3>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Prototipado (Figma)</span>
+                            <span class="progress-percent text-primary">90%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill w-90"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>Diseño Centrado en el Usuario</span>
+                            <span class="progress-percent text-primary">100%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill w-100"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="progress-section-title">
+                        <i class="fas fa-code text-secondary"></i> Desarrollo Web
+                    </h3>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>HTML/CSS/JS</span>
+                            <span class="progress-percent text-secondary">95%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill w-95 gradient-fill"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-info">
+                            <span>HTML/React/Tailwind CSS</span>
+                            <span class="progress-percent text-secondary">70%</span>
+                        </div>
+                        <div class="progress-bg">
+                            <div class="progress-fill w-70 gradient-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.Proyectos Section -->
+    <section id="proyectos" class="bg-dark">
+        <div class="container">
+            <div class="projects-header">
+                <div data-aos="fade-right">
+                    <h2 class="section-title">Proyectos <span class="text-gradient">Académicos</span></h2>
+                    <p class="text-muted">Aplicando conocimientos en soluciones reales.</p>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img-wrapper">
+                        <img src="assets/images/TrashTracker.jpg" alt="Proyecto 1" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-html">HTML</span>
+                            <span class="tag tag-css">CSS</span>
+                            <span class="tag tag-js">JS</span>
+                        </div>
+                        <h3 class="project-title">TrashTracker (EcoLima)</h3>
+                        <p class="text-muted text-sm">Landing Page para optimizar la recolección de residuos. Enfoque en UI limpia para facilitar el uso ciudadano. Implementación de Asistente Virtual.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/YamilTejada/TrashTracker" class="project-link" target="_blank"><i class="fab fa-github"></i> Código</a>
+                            <a href="https://yamiltejada.github.io/TrashTracker/" class="project-link" target="_blank"><i class="fas fa-laptop"></i> Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img-wrapper">
+                        <img src="assets/images/EcoDefensores.png" alt="Proyecto 2" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-cpp">C++</span>
+                        </div>
+                        <h3 class="project-title">EcoDefensores - Juego 2D</h3>
+                        <p class="text-muted text-sm">ECODefensores es una solución interactiva diseñada para generar conciencia sobre el cuidado del medio ambiente. Se utilizó conocimientos de Windows Forms y POO</p>
+                        <div class="project-links">
+                            <a href="https://github.com/YamilTejada/EcoDefensores" class="project-link" target="_blank"><i class="fab fa-github"></i> Código</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6.Certificados Section -->
+    <section id="certificados" class="bg-glass-alt">
+
+        <div class="container">
+            
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Certificaciones</h2>
+                <p class="text-muted">Aprendizaje continuo y validación de habilidades.</p>
+            </div>
+
+            <div class="certificates-grid">
+
+                <!-- Certificado 1 -->
+                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado1.pdf')" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cert-thumb">
+
+                        <img src="assets/images/Certificados/Certificado1.jpg" alt="Certificado1">
+                        <div class="cert-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Scrum Fundamentals Certified</h3>
+                        <p class="text-muted cert-issuer">SCRUMstudy</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                </div>
+
+                <!-- Certificado 2 -->
+                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado2.pdf')" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/Certificado2.jpg" alt="Certificado2">
+                        <div class="cert-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Relational Database Design</h3>
+                        <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                </div>
+
+                <!-- Certificado 3 -->
+                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado3.pdf')" data-aos="fade-up" data-aos-delay="300">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/Certificado3.jpg" alt="Certificado3">
+                        <div class="cert-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">The Structured Query Language (SQL)</h3>
+                        <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                </div>
+
+                <!-- Certificado 4 -->
+                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado4.pdf')" data-aos="fade-up" data-aos-delay="400">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/Certificado4.jpg" alt="Certificado4">
+                        <div class="cert-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Advanced Topics and Future Trends in Database Technologies</h3>
+                        <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                </div>
+
+                <!-- Certificado 5 -->
+                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado5.pdf')" data-aos="fade-up" data-aos-delay="500">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/Certificado5.jpg" alt="Certificado5">
+                        <div class="cert-overlay">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Databases for Data Scientists</h3>
+                        <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
+                        <span class="cert-date">2025</span>
+                    </div>
+                </div>
+            </div>
+
+            
+        </div>
+        
+    </section>
+
+
+    <!-- 7.Contacto Section -->
+    <section id="contacto" class="contact-section">
+
+        <div class="contact-decoration"></div>
+
+        <div class="container">
+            <div class="glass contact-container">
+                <div class="text-center mb-10">
+                    <h2 class="section-title">¿Me darías la oportunidad?</h2>
+                    <p class="text-muted">Estoy listo para nuevos retos. Si buscas a alguien con muchas ganas de aprender y sumar valor a tus proyectos desde el primer día, ¡me encantaría que conversemos!</p>
+                </div>
+
+                <form action="https://formspree.io/f/xqezagjz" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="4" class="form-input" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gradient btn-full">
+                        Enviar Mensaje <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 8.Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2025 <span class="footer-name"> Yamil Jared Tejada Pumacayo</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- IMPORTANTE: No olvides poner el Modal al final de tu body si no lo tienes -->
+    <div id="pdf-modal" class="modal-overlay" onclick="closePdf()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closePdf()">
+                <i class="fas fa-times"></i>
+            </button>
+            <iframe id="pdf-frame" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://kit.fontawesome.com/40302bbecc.js" crossorigin="anonymous"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
