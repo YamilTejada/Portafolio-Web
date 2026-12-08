@@ -17,13 +17,15 @@ let isDeleting = false;
 
 function typeWriter() {
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const heading = document.getElementById("typewriter");
     let j = 0; 
 
     function loop() {
         const currentWord = words[i];
         
-        heading.innerHTML = currentWord.substring(0, j);
+        heading.textContent = currentWord.substring(0, j);
         
         if (isDeleting) {
             j--;
@@ -50,27 +52,50 @@ function typeWriter() {
     loop();
 }
 
-//3. Efecto NavBar
-window.addEventListener('scroll', () => {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+// 3. Navegación
+const navbar = document.getElementById('navbar');
+const menuButton = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const desktopNav = window.matchMedia('(min-width: 768px)');
+
+function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}
+
+function setMobileMenu(open) {
+    mobileMenu.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+}
+
+updateNavbar();
+window.addEventListener('scroll', updateNavbar, { passive: true });
+menuButton.hidden = false;
+menuButton.addEventListener('click', () => setMobileMenu(mobileMenu.hidden));
+
+navbar.addEventListener('click', (event) => {
+    const link = event.target.closest('#mobile-menu a, .logo');
+    if (!link || mobileMenu.hidden) return;
+
+    setMobileMenu(false);
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
     }
 });
 
-
-const btn = document.getElementById('mobile-toggle');
-const menu = document.getElementById('mobile-menu');
-
-btn.addEventListener('click', () => {
-    menu.classList.toggle('active');
+document.addEventListener('click', (event) => {
+    if (!mobileMenu.hidden && !navbar.contains(event.target)) setMobileMenu(false);
 });
 
-function closeMenu() {
-    menu.classList.remove('active');
-}
+navbar.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || mobileMenu.hidden) return;
+    event.preventDefault();
+    setMobileMenu(false);
+    menuButton.focus();
+});
+
+desktopNav.addEventListener('change', () => setMobileMenu(false));
 
 
 document.addEventListener('DOMContentLoaded', typeWriter);
