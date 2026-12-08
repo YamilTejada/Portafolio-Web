@@ -592,20 +592,65 @@ section {
     background: rgba(30, 41, 59, 0.3);
     position: relative;
 }
+#skills [data-aos]:not(.aos-init) {
+    opacity: 1;
+    transform: none;
+}
+
+.skills-catalog {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.skills-group {
+    padding: 0.875rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    background: var(--card);
+}
+
+.skills-group-title {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
 }
-.skill-item {
-    padding: 1.5rem;
-    border-radius: 1rem;
-    text-align: center;
-    transition: var(--transition);
+
+.skill-bubble {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4375rem;
+    min-height: 48px;
+    padding: 0.4375rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.5rem;
+    background: var(--dark);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.07), 0 2px 5px rgba(0, 0, 0, 0.18);
 }
-.skill-item:hover { background: rgba(255,255,255,0.05); }
-.skill-icon { font-size: 2.5rem; margin-bottom: 1rem; transition: transform 0.3s; }
-.skill-item:hover .skill-icon { transform: scale(1.1); }
+
+.skill-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.skill-icon-light {
+    filter: brightness(0) invert(1);
+}
+
+.skill-name {
+    color: var(--text-main);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
 
 .progress-bars {
     margin-top: 4rem;
@@ -1038,7 +1083,9 @@ footer {
     .about-text-col { order: 1; }
     .about-features-col { order: 2; }
     
-    .skills-grid { grid-template-columns: repeat(4, 1fr);}
+    .skills-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skills-group { padding: 1rem; }
+    .skill-name { font-size: 0.875rem; }
     .progress-bars { grid-template-columns: 1fr 1fr; }
     
     .projects-grid { grid-template-columns: repeat(2, 1fr); 
@@ -1053,6 +1100,6 @@ footer {
 
 @media (min-width: 1024px) {
     .hero-title { font-size: 5rem; }
-    .skills-grid { grid-template-columns: repeat(6, 1fr); }
+    .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     
 }
