@@ -364,8 +364,36 @@
 
             <div class="certificates-grid">
 
+                <a class="cert-card" href="assets/PDF/google-cybersecurity.pdf" aria-haspopup="dialog" aria-label="Ver certificado Google Cybersecurity" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cert-thumb">
+                        <img class="cert-diploma" src="assets/images/Certificados/google-cybersecurity.webp" alt="" width="900" height="696" loading="lazy">
+                        <div class="cert-overlay" aria-hidden="true">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Google Cybersecurity</h3>
+                        <p class="text-muted cert-issuer">Google · Coursera</p>
+                        <time class="cert-date" datetime="2026-11-04">4 nov 2026</time>
+                    </div>
+                </a>
+
+                <a class="cert-card" href="assets/PDF/python-for-everybody.pdf" aria-haspopup="dialog" aria-label="Ver certificado Python for Everybody" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cert-thumb">
+                        <img class="cert-diploma" src="assets/images/Certificados/python-for-everybody.webp" alt="" width="900" height="696" loading="lazy">
+                        <div class="cert-overlay" aria-hidden="true">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Python for Everybody</h3>
+                        <p class="text-muted cert-issuer">University of Michigan · Coursera</p>
+                        <time class="cert-date" datetime="2026-07-06">6 jul 2026</time>
+                    </div>
+                </a>
+
                 <!-- Certificado 1 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado1.pdf')" data-aos="fade-up" data-aos-delay="100">
+                <a class="cert-card" href="assets/PDF/Certificado1.pdf" aria-haspopup="dialog" aria-label="Ver certificado Scrum Fundamentals Certified" data-aos="fade-up" data-aos-delay="100">
                     <div class="cert-thumb">
 
                         <img src="assets/images/Certificados/Certificado1.jpg" alt="Certificado1">
@@ -378,10 +406,10 @@
                         <p class="text-muted cert-issuer">SCRUMstudy</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 2 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado2.pdf')" data-aos="fade-up" data-aos-delay="200">
+                <a class="cert-card" href="assets/PDF/Certificado2.pdf" aria-haspopup="dialog" aria-label="Ver certificado Relational Database Design" data-aos="fade-up" data-aos-delay="200">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado2.jpg" alt="Certificado2">
                         <div class="cert-overlay">
@@ -393,10 +421,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 3 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado3.pdf')" data-aos="fade-up" data-aos-delay="300">
+                <a class="cert-card" href="assets/PDF/Certificado3.pdf" aria-haspopup="dialog" aria-label="Ver certificado The Structured Query Language (SQL)" data-aos="fade-up" data-aos-delay="300">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado3.jpg" alt="Certificado3">
                         <div class="cert-overlay">
@@ -408,10 +436,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 4 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado4.pdf')" data-aos="fade-up" data-aos-delay="400">
+                <a class="cert-card" href="assets/PDF/Certificado4.pdf" aria-haspopup="dialog" aria-label="Ver certificado Advanced Topics and Future Trends in Database Technologies" data-aos="fade-up" data-aos-delay="400">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado4.jpg" alt="Certificado4">
                         <div class="cert-overlay">
@@ -423,10 +451,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 5 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado5.pdf')" data-aos="fade-up" data-aos-delay="500">
+                <a class="cert-card" href="assets/PDF/Certificado5.pdf" aria-haspopup="dialog" aria-label="Ver certificado Databases for Data Scientists" data-aos="fade-up" data-aos-delay="500">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado5.jpg" alt="Certificado5">
                         <div class="cert-overlay">
@@ -438,7 +466,7 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
             </div>
 
             
@@ -491,15 +519,18 @@
         </div>
     </footer>
 
-    <!-- IMPORTANTE: No olvides poner el Modal al final de tu body si no lo tienes -->
-    <div id="pdf-modal" class="modal-overlay" onclick="closePdf()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closePdf()">
-                <i class="fas fa-times"></i>
-            </button>
-            <iframe id="pdf-frame" src="" frameborder="0"></iframe>
+    <dialog id="pdf-modal" class="modal-overlay" aria-labelledby="pdf-title">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="pdf-title" class="modal-title">Certificado</h2>
+                <div class="modal-actions">
+                    <a class="modal-open-pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                    <button class="modal-close" type="button" autofocus>Cerrar</button>
+                </div>
+            </header>
+            <iframe id="pdf-frame" title="Vista previa del certificado" tabindex="-1"></iframe>
         </div>
-    </div>
+    </dialog>
 
 
     <!-- Scripts -->

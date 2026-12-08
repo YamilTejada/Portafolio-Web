@@ -1,10 +1,12 @@
 // 1.Inicializar AOS (Para las animaciones de la página web)
-AOS.init({
-    once: true, 
-    offset: 100, 
-    duration: 800,
-    easing: 'ease-out-cubic',
-});
+if (window.AOS) {
+    AOS.init({
+        once: true,
+        offset: 100,
+        duration: 800,
+        easing: 'ease-out-cubic',
+    });
+}
 
 
 
@@ -74,34 +76,65 @@ function closeMenu() {
 document.addEventListener('DOMContentLoaded', typeWriter);
 
 
-//4.Formato PDF
+// 4. Visor de certificados
+const pdfModal = document.getElementById('pdf-modal');
+const pdfFrame = document.getElementById('pdf-frame');
+const pdfTitle = document.getElementById('pdf-title');
+const pdfLink = pdfModal.querySelector('.modal-open-pdf');
+const pdfCloseButton = pdfModal.querySelector('.modal-close');
+let pdfTrigger = null;
 
+function openPdf(trigger) {
+    const title = trigger.querySelector('.cert-title').textContent.trim();
 
-function openPdf(pdfPath) {
-    const modal = document.getElementById('pdf-modal');
-    const iframe = document.getElementById('pdf-frame');
-    
-    // Aquí es donde se carga el PDF que pasaste en el onclick
-    iframe.src = pdfPath;
-    
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Evita scroll fondo
+    pdfTrigger = trigger;
+    pdfTitle.textContent = title;
+    pdfFrame.title = `Certificado ${title}`;
+    pdfFrame.src = `${trigger.href}#toolbar=0&view=Fit`;
+    pdfLink.href = trigger.href;
+
+    document.documentElement.classList.add('pdf-modal-open');
+    pdfModal.showModal();
+    pdfCloseButton.focus({ preventScroll: true });
 }
 
 function closePdf() {
-    const modal = document.getElementById('pdf-modal');
-    const iframe = document.getElementById('pdf-frame');
-    
-    modal.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Reactiva scroll
-    
-    // Limpiar iframe después de cerrar para ahorrar memoria
-    setTimeout(() => {
-        iframe.src = '';
-    }, 300);
+    if (!pdfModal.open) return;
+
+    pdfModal.close();
+    pdfFrame.removeAttribute('src');
+    pdfLink.removeAttribute('href');
+    document.documentElement.classList.remove('pdf-modal-open');
+    pdfTrigger?.focus({ preventScroll: true });
+    pdfTrigger = null;
 }
 
-// Cerrar con tecla ESC
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePdf();
+document.querySelector('.certificates-grid').addEventListener('click', (event) => {
+    const trigger = event.target.closest('.cert-card');
+    if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || typeof pdfModal.showModal !== 'function') return;
+
+    event.preventDefault();
+    openPdf(trigger);
+});
+
+pdfCloseButton.addEventListener('click', closePdf);
+
+pdfModal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closePdf();
+});
+
+pdfModal.addEventListener('click', (event) => {
+    if (event.target === pdfModal) closePdf();
+});
+
+pdfModal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+
+    const boundary = event.shiftKey ? pdfLink : pdfCloseButton;
+    if (document.activeElement === boundary) {
+        event.preventDefault();
+        (event.shiftKey ? pdfCloseButton : pdfLink).focus();
+    }
 });
