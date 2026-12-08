@@ -681,10 +681,11 @@ section {
     object-fit: cover;
     transition: transform 0.5s;
 }
-.project-card:hover .project-img { transform: scale(1.1); }
+.project-screenshot { object-fit: contain; background-color: var(--dark); }
+.project-card:hover .project-img:not(.project-screenshot) { transform: scale(1.1); }
 
 .project-content { padding: 1.5rem; }
-.project-tags { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
 .tag {
     font-size: 0.75rem;
     padding: 4px 10px;
@@ -1007,6 +1008,5 @@ footer {
 @media (min-width: 1024px) {
     .hero-title { font-size: 5rem; }
     .skills-grid { grid-template-columns: repeat(6, 1fr); }
-    .projects-grid { grid-template-columns: repeat(3, 1fr); }
     
 }
