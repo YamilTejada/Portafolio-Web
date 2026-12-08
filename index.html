@@ -22,30 +22,31 @@
     
 
     <!--1.Nav-->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Navegación principal">
         <div class="container nav-content">
-            <a href="#" class="logo">&lt;Yamil<span class="text-primary">.</span>dev&gt;</a>
+            <a href="#inicio" class="logo">&lt;Yamil<span class="text-primary">.</span>dev&gt;</a>
             
             <div class="nav-links">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobre-mi">Sobre Mí</a>
-                <a href="#skills">Skills</a>
+                <a href="#skills">Habilidades</a>
                 <a href="#proyectos">Proyectos</a>
+                <a href="#certificados">Certificaciones</a>
                 <a href="#contacto" class="gradient-button">Hablemos</a>
             </div>
 
-            <button class="mobile-toggle" id="mobile-toggle">
-                <i class="fas fa-bars"></i>
+            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" hidden>
+                <i class="fas fa-bars" aria-hidden="true"></i> Menú
             </button>
-            
         </div>
 
-        <div class="mobile-menu" id="mobile-menu">
-            <a href="#inicio" onclick="closeMenu()">Inicio</a>
-            <a href="#sobre-mi" onclick="closeMenu()">Sobre Mí</a>
-            <a href="#skills" onclick="closeMenu()">Skills</a>
-            <a href="#proyectos" onclick="closeMenu()">Proyectos</a>
-            <a href="#contacto" class="gradient-button" onclick="closeMenu()">Hablemos</a>
+        <div class="mobile-menu" id="mobile-menu" hidden>
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre Mí</a>
+            <a href="#skills">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#certificados">Certificaciones</a>
+            <a href="#contacto" class="gradient-button">Hablemos</a>
         </div>
     </nav>
 
@@ -63,43 +64,41 @@
                 <h1 class="hero-title">
                     Hola, soy <span class="text-gradient">Yamil</span>
                 </h1>
-                <h2 class="hero-subtitle">
-                    Transformo ideas en <span id="typewriter" class="typewriter"></span>
+                <h2 class="hero-subtitle" aria-label="Transformo ideas en experiencias digitales">
+                    <span aria-hidden="true">Transformo ideas en <span id="typewriter" class="typewriter">Experiencias Digitales.</span></span>
                 </h2>
                 
                 <p class="text-muted hero-desc">
-                    Estudiante de Ingeniería de Software (UPC) creando interfaces que la gente disfruta usar. Especialista en Desarrollo Web enfocado en la experiencia de usuario (UX/UI).
+                    Soy desarrollador full stack. Creo aplicaciones web con Angular y Spring Boot, desarrollo aplicaciones móviles con Flutter y construyo agentes de IA para automatizar tareas.
                 </p>
                 
                 <div class="hero-buttons">
                     <a href="#proyectos" class="btn btn-white">
                         Ver Proyectos <i class="fas fa-arrow-right icon-spacer"></i>
                     </a>
-                    <a href="assets/PDF/CV_Yamil_Jared_Tejada_Pumacayo.pdf" download="CV_Yamil_Tejada" class="btn btn-outline">
+                    <a href="assets/PDF/CV_Yamil_Tejada.pdf" download="CV_Yamil_Tejada" class="btn btn-outline">
                         Descargar CV
                     </a>
                 </div>
                 
                 <div class="social-icons">
-                    <a href="https://github.com/YamilTejada" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/yamiltejada/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/YamilTejada" target="_blank" rel="noopener" aria-label="GitHub de Yamil Tejada"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/yamiltejada/" target="_blank" rel="noopener" aria-label="LinkedIn de Yamil Tejada"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
                 </div>
             </div>
 
             
             <div class="hero-img-container" data-aos="fade-left" data-aos-duration="1200">
                 <div class="hero-img-wrapper">
-                    <img src="assets/images/imgYamil.png" 
-                         alt="Yamil Avatar" 
-                         class="hero-img">
-                    
+                    <img src="assets/images/yamil-tejada.webp" alt="Retrato de Yamil Tejada" width="820" height="820" class="hero-img">
+
                     <div class="glass floating-card">
                         <div class="float-icon-box">
                             <i class="fas fa-code"></i>
                         </div>
                         <div>
                             <p class="float-label">Enfoque</p>
-                            <p class="float-value">Frontend & UX/UI</p>
+                            <p class="float-value">Desarrollo full stack</p>
                         </div>
                     </div>
                 </div>
@@ -121,7 +120,7 @@
                 <div class="about-text-col" data-aos="fade-right">
                     <h3 class="about-heading">Desarrollador Web & Futuro Ingeniero</h3>
                     <p class="text-muted mb-4">
-                        Hola, soy Yamil Tejada. A mis 20 años y cursando el 4to ciclo de Ingeniería de Software en la UPC, tengo una convicción clara: la disciplina es la base de todo. Ese es el motor que me permite ser autodidacta, desenvolverme con soltura en inglés (B2) y disfrutar del aprendizaje continuo; definiéndome como un desarrollador que encuentra su mejor versión uniendo la lógica de la ingeniería con la creatividad del diseño.
+                        Hola, soy Yamil Tejada, tengo 21 años y estudio Ingeniería de Software en la UPC. Me interesa crear aplicaciones web y móviles fáciles de usar y automatizar tareas mediante agentes de inteligencia artificial.
                     </p>
                     <p class="text-muted mb-6">
                         Quiero formar parte de equipos donde pueda aplicar mi visión técnica, aprender del talento de mis compañeros y construir innovación. Por ello estoy buscando esa primera oportunidad para poner en práctica todo lo que he aprendido y seguir creciendo junto a un gran equipo.
@@ -131,10 +130,6 @@
                         <div>
                             <h4 class="stat-number text-primary">B2</h4>
                             <p class="stat-label">Nivel Inglés</p>
-                        </div>
-                        <div>
-                            <h4 class="stat-number text-secondary">4°</h4>
-                            <p class="stat-label">Ciclo UPC</p>
                         </div>
                     </div>
                 </div>
@@ -154,7 +149,7 @@
                     </div>
                     <div class="glass feature-card">
                         <i class="fas fa-laptop-code feature-icon text-accent-2"></i>
-                        <h4 class="font-bold">Frontend Dev</h4>
+                        <h4 class="font-bold">Desarrollo full stack</h4>
                     </div>
                 </div>
             </div>
@@ -170,50 +165,200 @@
                 <p class="text-muted">El arsenal técnico con el que construyo.</p>
             </div>
 
-            <div class="skills-grid">
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="100">
-                    <i class="fab fa-html5 skill-icon" style="color: #e34c26;"></i>
-                    <h3>HTML5</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="150">
-                    <i class="fab fa-css3-alt skill-icon" style="color: #264de4;"></i>
-                    <h3>CSS3</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="200">
-                    <i class="fab fa-js skill-icon" style="color: #f0db4f;"></i>
-                    <h3>JavaScript</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="250">
-                    <i class="fab fa-react skill-icon" style="color: #61dbfb;"></i>
-                    <h3>React</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="300">
-                    <i class="fas fa-wind skill-icon" style="color: #38bdf8;"></i>
-                    <h3>Tailwind CSS</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="300">
-                    <i class="fab fa-figma skill-icon" style="color: #f24e1e;"></i>
-                    <h3>Figma</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="350">
-                    <i class="fab fa-git-alt skill-icon" style="color: #f1502f;"></i>
-                    <h3>Git / GitHub</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="450">
-                    <i class="fas fa-file-code skill-icon" style="color: #00599C;"></i>
-                    <h3>C++</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="500">
-                    <i class="fab fa-python skill-icon" style="color: #3776ab;"></i>
-                    <h3>Python</h3>
-                </div>
-                <div class="glass skill-item" data-aos="fade-up" data-aos-delay="550">
-                    <i class="fas fa-database skill-icon" style="color: #336791;"></i>
-                    <h3>PostgreSQL</h3>
-                </div>
-                
+            <div class="skills-catalog">
+                <section class="skills-group" aria-labelledby="skills-lenguajes" data-aos="fade-up">
+                    <h3 id="skills-lenguajes" class="skills-group-title">Lenguajes</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="cplusplus" data-description="C++ se utiliza para desarrollar software de alto rendimiento.">
+                            <img class="skill-icon" src="assets/images/skills/cplusplus.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">C++</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="csharp" data-description="C# permite crear aplicaciones con la plataforma .NET.">
+                            <img class="skill-icon" src="assets/images/skills/csharp.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">C#</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="python" data-description="Python se usa para automatizar tareas, analizar datos y crear aplicaciones.">
+                            <img class="skill-icon" src="assets/images/skills/python.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Python</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="java" data-description="Java permite desarrollar aplicaciones que se ejecutan en la máquina virtual de Java.">
+                            <img class="skill-icon" src="assets/images/skills/java.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Java</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="javascript" data-description="JavaScript añade comportamiento dinámico a las páginas web y se ejecuta también en servidores.">
+                            <img class="skill-icon" src="assets/images/skills/javascript.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">JavaScript</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="typescript" data-description="TypeScript incorpora tipos estáticos a JavaScript.">
+                            <img class="skill-icon" src="assets/images/skills/typescript.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">TypeScript</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-frontend" data-aos="fade-up">
+                    <h3 id="skills-frontend" class="skills-group-title">Frontend</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="html5" data-description="HTML5 define la estructura y el significado del contenido web.">
+                            <img class="skill-icon" src="assets/images/skills/html5.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">HTML5</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="css3" data-description="CSS3 permite dar estilo a páginas web y adaptar su diseño a distintas pantallas.">
+                            <img class="skill-icon" src="assets/images/skills/css3.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">CSS3</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="angular" data-description="Angular ofrece componentes y herramientas para crear aplicaciones web.">
+                            <img class="skill-icon" src="assets/images/skills/angular.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Angular</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="vue" data-description="Vue permite construir interfaces web con componentes reactivos.">
+                            <img class="skill-icon" src="assets/images/skills/vue.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Vue</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="react" data-description="React permite construir interfaces de usuario con componentes.">
+                            <img class="skill-icon" src="assets/images/skills/react.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">React</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="tailwind-css" data-description="Tailwind CSS permite diseñar interfaces con clases de utilidad.">
+                            <img class="skill-icon" src="assets/images/skills/tailwind-css.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Tailwind CSS</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-backend" data-aos="fade-up">
+                    <h3 id="skills-backend" class="skills-group-title">Backend</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="dotnet" data-description="La plataforma .NET permite crear aplicaciones y servicios multiplataforma.">
+                            <img class="skill-icon" src="assets/images/skills/dotnet.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">.NET</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="fastapi" data-description="FastAPI permite crear APIs con Python.">
+                            <img class="skill-icon" src="assets/images/skills/fastapi.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">FastAPI</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="spring-boot" data-description="Spring Boot simplifica la creación y configuración de aplicaciones y servicios Java.">
+                            <img class="skill-icon" src="assets/images/skills/spring-boot.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Spring Boot</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="nodejs" data-description="Node.js permite ejecutar JavaScript fuera del navegador.">
+                            <img class="skill-icon" src="assets/images/skills/nodejs.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Node.js</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="express" data-description="Express facilita la creación de servidores web y APIs en Node.js.">
+                            <img class="skill-icon skill-icon-light" src="assets/images/skills/express.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Express</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-bases-de-datos" data-aos="fade-up">
+                    <h3 id="skills-bases-de-datos" class="skills-group-title">Bases de datos</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="postgresql" data-description="PostgreSQL almacena y consulta datos relacionales mediante SQL.">
+                            <img class="skill-icon" src="assets/images/skills/postgresql.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">PostgreSQL</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="mysql" data-description="MySQL gestiona bases de datos relacionales mediante SQL.">
+                            <img class="skill-icon" src="assets/images/skills/mysql.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">MySQL</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="mongodb" data-description="MongoDB almacena datos en documentos de estructura flexible.">
+                            <img class="skill-icon" src="assets/images/skills/mongodb.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">MongoDB</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="sql-server" data-description="Microsoft SQL Server permite administrar bases de datos relacionales y consultar datos con T-SQL.">
+                            <img class="skill-icon" src="assets/images/skills/sql-server.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Microsoft SQL Server</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-herramientas-y-diseno" data-aos="fade-up">
+                    <h3 id="skills-herramientas-y-diseno" class="skills-group-title">Herramientas y diseño</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="git" data-description="Git registra cambios y permite trabajar con versiones de un proyecto.">
+                            <img class="skill-icon" src="assets/images/skills/git.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Git</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="github" data-description="GitHub aloja repositorios Git y facilita la colaboración y la revisión de código.">
+                            <img class="skill-icon skill-icon-light" src="assets/images/skills/github.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">GitHub</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="docker" data-description="Docker empaqueta aplicaciones y sus dependencias en contenedores.">
+                            <img class="skill-icon" src="assets/images/skills/docker.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Docker</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="figma" data-description="Figma permite diseñar interfaces y crear prototipos colaborativos.">
+                            <img class="skill-icon" src="assets/images/skills/figma.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Figma</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="vscode" data-description="Visual Studio Code es un editor de código extensible con herramientas de depuración.">
+                            <img class="skill-icon" src="assets/images/skills/vscode.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Visual Studio Code</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="intellij-idea" data-description="IntelliJ IDEA es un entorno de desarrollo para Java, Kotlin y otros lenguajes.">
+                            <img class="skill-icon" src="assets/images/skills/intellij-idea.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">IntelliJ IDEA</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-nube-y-despliegue" data-aos="fade-up">
+                    <h3 id="skills-nube-y-despliegue" class="skills-group-title">Nube y despliegue</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="azure" data-description="Microsoft Azure ofrece servicios de nube para desplegar aplicaciones y gestionar recursos.">
+                            <img class="skill-icon" src="assets/images/skills/azure.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Microsoft Azure</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="aws" data-description="Amazon Web Services ofrece servicios de nube para desplegar aplicaciones y administrar recursos.">
+                            <img class="skill-icon" src="assets/images/skills/aws.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">AWS</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="cloudflare" data-description="Cloudflare ofrece distribución de contenido, protección web y opciones de despliegue.">
+                            <img class="skill-icon" src="assets/images/skills/cloudflare.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Cloudflare</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="supabase" data-description="Supabase ofrece PostgreSQL, autenticación y almacenamiento para aplicaciones.">
+                            <img class="skill-icon" src="assets/images/skills/supabase.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Supabase</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="firebase" data-description="Firebase ofrece servicios de autenticación, alojamiento y datos para aplicaciones.">
+                            <img class="skill-icon" src="assets/images/skills/firebase.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Firebase</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="render" data-description="Render permite desplegar sitios, servicios web y bases de datos.">
+                            <img class="skill-icon skill-icon-light" src="assets/images/skills/render.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Render</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-desarrollo-movil" data-aos="fade-up">
+                    <h3 id="skills-desarrollo-movil" class="skills-group-title">Desarrollo móvil</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="flutter" data-description="Flutter permite desarrollar aplicaciones móviles con Dart.">
+                            <img class="skill-icon" src="assets/images/skills/flutter.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Flutter</span>
+                        </li>
+                        <li class="skill-bubble" data-skill="dart" data-description="Dart es el lenguaje con el que se desarrollan aplicaciones en Flutter.">
+                            <img class="skill-icon" src="assets/images/skills/dart.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Dart</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="skills-group" aria-labelledby="skills-ia-y-automatizacion" data-aos="fade-up">
+                    <h3 id="skills-ia-y-automatizacion" class="skills-group-title">IA y automatización</h3>
+                    <ul class="skills-grid" role="list">
+                        <li class="skill-bubble" data-skill="agentes-de-ia" data-description="Los agentes de IA pueden usar herramientas para ejecutar pasos de un flujo de trabajo.">
+                            <img class="skill-icon" src="assets/images/skills/agentes-de-ia.svg" width="22" height="22" alt="" loading="lazy">
+                            <span class="skill-name">Agentes de IA</span>
+                        </li>
+                    </ul>
+                </section>
             </div>
-            
+
             <div class="progress-bars" data-aos="fade-up">
                 <div>
                     <h3 class="progress-section-title">
@@ -280,6 +425,45 @@
 
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-img-wrapper">
+                        <img src="assets/images/sumaqagro.webp" alt="Vista satelital de una parcela de demostración en Apurímac con indicadores de salud del cultivo" class="project-img project-screenshot" width="1200" height="595" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-primary">Angular</span>
+                            <span class="tag tag-css">TypeScript</span>
+                            <span class="tag tag-secondary">Spring Boot</span>
+                            <span class="tag tag-primary">MySQL</span>
+                        </div>
+                        <h3 class="project-title">SumaqAgro · Agricultura de precisión</h3>
+                        <p class="text-muted text-sm">Plataforma para productores agrícolas del Perú. Participé en la integración de la aplicación web, la API y la base de datos. Permite consultar el estado de los cultivos, gestionar costos por lote y verificar certificados de cosecha mediante un código QR.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/dymbia-opensource/sumaq-agro-web-app" class="project-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
+                            <a href="https://sumaqagro-landing-page.pages.dev/" class="project-link" target="_blank" rel="noopener"><i class="fas fa-laptop" aria-hidden="true"></i> Ver presentación</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img-wrapper">
+                        <img src="assets/images/aeroroute.webp" alt="Mapa de AeroRoute con el trayecto de Lima a Jining calculado por número de escalas" class="project-img project-screenshot" width="1200" height="589" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag tag-primary">React</span>
+                            <span class="tag tag-css">Deck.gl</span>
+                            <span class="tag tag-secondary">FastAPI</span>
+                            <span class="tag tag-primary">PostgreSQL</span>
+                        </div>
+                        <h3 class="project-title">AeroRoute · Optimizador de rutas aéreas</h3>
+                        <p class="text-muted text-sm">Explora 1 772 aeropuertos y 16 696 rutas en un mapa 3D. Compara el trayecto con menos escalas con el de menor distancia y visualiza la red que conecta los aeropuertos con la menor distancia total.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/YamilTejada/AeroRoute" class="project-link" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img-wrapper">
                         <img src="assets/images/TrashTracker.jpg" alt="Proyecto 1" class="project-img">
                     </div>
                     <div class="project-content">
@@ -329,8 +513,36 @@
 
             <div class="certificates-grid">
 
+                <a class="cert-card" href="assets/PDF/google-cybersecurity.pdf" aria-haspopup="dialog" aria-label="Ver certificado Google Cybersecurity" data-aos="fade-up" data-aos-delay="100">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/google-cybersecurity.webp" alt="" width="900" height="696" loading="lazy">
+                        <div class="cert-overlay" aria-hidden="true">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Google Cybersecurity</h3>
+                        <p class="text-muted cert-issuer">Google · Coursera</p>
+                        <time class="cert-date" datetime="2026-11-04">4 nov 2026</time>
+                    </div>
+                </a>
+
+                <a class="cert-card" href="assets/PDF/python-for-everybody.pdf" aria-haspopup="dialog" aria-label="Ver certificado Python for Everybody" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cert-thumb">
+                        <img src="assets/images/Certificados/python-for-everybody.webp" alt="" width="900" height="696" loading="lazy">
+                        <div class="cert-overlay" aria-hidden="true">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="cert-info">
+                        <h3 class="cert-title">Python for Everybody</h3>
+                        <p class="text-muted cert-issuer">University of Michigan · Coursera</p>
+                        <time class="cert-date" datetime="2026-07-06">6 jul 2026</time>
+                    </div>
+                </a>
+
                 <!-- Certificado 1 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado1.pdf')" data-aos="fade-up" data-aos-delay="100">
+                <a class="cert-card" href="assets/PDF/Certificado1.pdf" aria-haspopup="dialog" aria-label="Ver certificado Scrum Fundamentals Certified" data-aos="fade-up" data-aos-delay="100">
                     <div class="cert-thumb">
 
                         <img src="assets/images/Certificados/Certificado1.jpg" alt="Certificado1">
@@ -343,10 +555,10 @@
                         <p class="text-muted cert-issuer">SCRUMstudy</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 2 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado2.pdf')" data-aos="fade-up" data-aos-delay="200">
+                <a class="cert-card" href="assets/PDF/Certificado2.pdf" aria-haspopup="dialog" aria-label="Ver certificado Relational Database Design" data-aos="fade-up" data-aos-delay="200">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado2.jpg" alt="Certificado2">
                         <div class="cert-overlay">
@@ -358,10 +570,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 3 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado3.pdf')" data-aos="fade-up" data-aos-delay="300">
+                <a class="cert-card" href="assets/PDF/Certificado3.pdf" aria-haspopup="dialog" aria-label="Ver certificado The Structured Query Language (SQL)" data-aos="fade-up" data-aos-delay="300">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado3.jpg" alt="Certificado3">
                         <div class="cert-overlay">
@@ -373,10 +585,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 4 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado4.pdf')" data-aos="fade-up" data-aos-delay="400">
+                <a class="cert-card" href="assets/PDF/Certificado4.pdf" aria-haspopup="dialog" aria-label="Ver certificado Advanced Topics and Future Trends in Database Technologies" data-aos="fade-up" data-aos-delay="400">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado4.jpg" alt="Certificado4">
                         <div class="cert-overlay">
@@ -388,10 +600,10 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
 
                 <!-- Certificado 5 -->
-                <div class="cert-card" onclick="openPdf('assets/PDF/Certificado5.pdf')" data-aos="fade-up" data-aos-delay="500">
+                <a class="cert-card" href="assets/PDF/Certificado5.pdf" aria-haspopup="dialog" aria-label="Ver certificado Databases for Data Scientists" data-aos="fade-up" data-aos-delay="500">
                     <div class="cert-thumb">
                         <img src="assets/images/Certificados/Certificado5.jpg" alt="Certificado5">
                         <div class="cert-overlay">
@@ -403,7 +615,7 @@
                         <p class="text-muted cert-issuer">Coursera - University of Colorado Boulder</p>
                         <span class="cert-date">2025</span>
                     </div>
-                </div>
+                </a>
             </div>
 
             
@@ -420,20 +632,23 @@
         <div class="container">
             <div class="glass contact-container">
                 <div class="text-center mb-10">
-                    <h2 class="section-title">¿Me darías la oportunidad?</h2>
+                    <h2 class="section-title">Hablemos de tu próximo proyecto</h2>
                     <p class="text-muted">Estoy listo para nuevos retos. Si buscas a alguien con muchas ganas de aprender y sumar valor a tus proyectos desde el primer día, ¡me encantaría que conversemos!</p>
                 </div>
 
                 <form action="https://formspree.io/f/xqezagjz" method="POST">
                     <div class="form-row">
                         <div class="form-group">
-                            <input type="text" id="name" name="name" class="form-input" placeholder="Nombre" required>
+                            <label class="form-label" for="name">Nombre</label>
+                            <input type="text" id="name" name="name" class="form-input" autocomplete="name" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" id="email" name="email" class="form-input" placeholder="Email" required>
+                            <label class="form-label" for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" class="form-input" autocomplete="email" required>
                         </div>
                     </div>
                     <div class="form-group">
+                        <label class="form-label" for="message">Mensaje</label>
                         <textarea id="message" name="message" rows="4" class="form-input" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
                     </div>
                     
@@ -449,27 +664,30 @@
 
     <!-- 8.Footer -->
     <footer>
-        <div class="container">
-            <p>
-                &copy; 2025 <span class="footer-name"> Yamil Jared Tejada Pumacayo</span>
-            </p>
+        <div class="container footer-content">
+            <p>&copy; 2026 <span class="footer-name">Yamil Jared Tejada Pumacayo</span>. Todos los derechos reservados.</p>
+            <a class="footer-top" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
         </div>
     </footer>
 
-    <!-- IMPORTANTE: No olvides poner el Modal al final de tu body si no lo tienes -->
-    <div id="pdf-modal" class="modal-overlay" onclick="closePdf()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closePdf()">
-                <i class="fas fa-times"></i>
-            </button>
-            <iframe id="pdf-frame" src="" frameborder="0"></iframe>
+    <dialog id="pdf-modal" class="modal-overlay" aria-labelledby="pdf-title">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2 id="pdf-title" class="modal-title">Certificado</h2>
+                <div class="modal-actions">
+                    <a class="modal-open-pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                    <button class="modal-close" type="button" autofocus>Cerrar</button>
+                </div>
+            </header>
+            <iframe id="pdf-frame" title="Vista previa del certificado" tabindex="-1"></iframe>
         </div>
-    </div>
+    </dialog>
 
 
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://kit.fontawesome.com/40302bbecc.js" crossorigin="anonymous"></script>
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/skills.js" defer></script>
 </body>
 </html>

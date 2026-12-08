@@ -1,10 +1,12 @@
 // 1.Inicializar AOS (Para las animaciones de la página web)
-AOS.init({
-    once: true, 
-    offset: 100, 
-    duration: 800,
-    easing: 'ease-out-cubic',
-});
+if (window.AOS) {
+    AOS.init({
+        once: true,
+        offset: 100,
+        duration: 800,
+        easing: 'ease-out-cubic',
+    });
+}
 
 
 
@@ -15,13 +17,15 @@ let isDeleting = false;
 
 function typeWriter() {
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const heading = document.getElementById("typewriter");
     let j = 0; 
 
     function loop() {
         const currentWord = words[i];
         
-        heading.innerHTML = currentWord.substring(0, j);
+        heading.textContent = currentWord.substring(0, j);
         
         if (isDeleting) {
             j--;
@@ -48,60 +52,114 @@ function typeWriter() {
     loop();
 }
 
-//3. Efecto NavBar
-window.addEventListener('scroll', () => {
-    const navbar = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
+// 3. Navegación
+const navbar = document.getElementById('navbar');
+const menuButton = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const desktopNav = window.matchMedia('(min-width: 768px)');
+
+function updateNavbar() {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}
+
+function setMobileMenu(open) {
+    mobileMenu.hidden = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+}
+
+updateNavbar();
+window.addEventListener('scroll', updateNavbar, { passive: true });
+menuButton.hidden = false;
+menuButton.addEventListener('click', () => setMobileMenu(mobileMenu.hidden));
+
+navbar.addEventListener('click', (event) => {
+    const link = event.target.closest('#mobile-menu a, .logo');
+    if (!link || mobileMenu.hidden) return;
+
+    setMobileMenu(false);
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
     }
 });
 
-
-const btn = document.getElementById('mobile-toggle');
-const menu = document.getElementById('mobile-menu');
-
-btn.addEventListener('click', () => {
-    menu.classList.toggle('active');
+document.addEventListener('click', (event) => {
+    if (!mobileMenu.hidden && !navbar.contains(event.target)) setMobileMenu(false);
 });
 
-function closeMenu() {
-    menu.classList.remove('active');
-}
+navbar.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || mobileMenu.hidden) return;
+    event.preventDefault();
+    setMobileMenu(false);
+    menuButton.focus();
+});
+
+desktopNav.addEventListener('change', () => setMobileMenu(false));
 
 
 document.addEventListener('DOMContentLoaded', typeWriter);
 
 
-//4.Formato PDF
+// 4. Visor de certificados
+const pdfModal = document.getElementById('pdf-modal');
+const pdfFrame = document.getElementById('pdf-frame');
+const pdfTitle = document.getElementById('pdf-title');
+const pdfLink = pdfModal.querySelector('.modal-open-pdf');
+const pdfCloseButton = pdfModal.querySelector('.modal-close');
+let pdfTrigger = null;
 
+function openPdf(trigger) {
+    const title = trigger.querySelector('.cert-title').textContent.trim();
 
-function openPdf(pdfPath) {
-    const modal = document.getElementById('pdf-modal');
-    const iframe = document.getElementById('pdf-frame');
-    
-    // Aquí es donde se carga el PDF que pasaste en el onclick
-    iframe.src = pdfPath;
-    
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Evita scroll fondo
+    pdfTrigger = trigger;
+    pdfTitle.textContent = title;
+    pdfFrame.title = `Certificado ${title}`;
+    pdfFrame.src = `${trigger.href}#toolbar=0&view=Fit`;
+    pdfLink.href = trigger.href;
+
+    document.documentElement.classList.add('pdf-modal-open');
+    pdfModal.showModal();
+    pdfCloseButton.focus({ preventScroll: true });
 }
 
 function closePdf() {
-    const modal = document.getElementById('pdf-modal');
-    const iframe = document.getElementById('pdf-frame');
-    
-    modal.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Reactiva scroll
-    
-    // Limpiar iframe después de cerrar para ahorrar memoria
-    setTimeout(() => {
-        iframe.src = '';
-    }, 300);
+    if (!pdfModal.open) return;
+
+    pdfModal.close();
+    pdfFrame.removeAttribute('src');
+    pdfLink.removeAttribute('href');
+    document.documentElement.classList.remove('pdf-modal-open');
+    pdfTrigger?.focus({ preventScroll: true });
+    pdfTrigger = null;
 }
 
-// Cerrar con tecla ESC
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closePdf();
+document.querySelector('.certificates-grid').addEventListener('click', (event) => {
+    const trigger = event.target.closest('.cert-card');
+    if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || typeof pdfModal.showModal !== 'function') return;
+
+    event.preventDefault();
+    openPdf(trigger);
+});
+
+pdfCloseButton.addEventListener('click', closePdf);
+
+pdfModal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closePdf();
+});
+
+pdfModal.addEventListener('click', (event) => {
+    if (event.target === pdfModal) closePdf();
+});
+
+pdfModal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+
+    const boundary = event.shiftKey ? pdfLink : pdfCloseButton;
+    if (document.activeElement === boundary) {
+        event.preventDefault();
+        (event.shiftKey ? pdfCloseButton : pdfLink).focus();
+    }
 });
