@@ -1,0 +1,134 @@
+/* The legacy body overflow would make it the sticky stage's scroll container. */
+body:has(.ideas-transition--scroll) {
+    overflow-x: clip;
+}
+
+.ideas-transition {
+    --ideas-stage-height: 100vh;
+    --ideas-stage-height: 100dvh;
+    padding: 0;
+    background: var(--portfolio-vermilion);
+    color: var(--portfolio-paper);
+}
+
+.ideas-transition-stage {
+    position: relative;
+    background: var(--portfolio-vermilion);
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    isolation: isolate;
+    min-height: var(--ideas-stage-height);
+    padding: 3rem 1rem;
+    overflow: clip;
+}
+
+.ideas-transition--scroll {
+    min-height: calc(var(--ideas-stage-height) + clamp(15rem, 55svh, 32rem));
+}
+
+.ideas-transition--scroll .ideas-transition-stage {
+    position: sticky;
+    z-index: 1001;
+    top: 0;
+}
+
+/* Keep the navigation visible when it receives keyboard focus. */
+body:has(.portfolio-header :focus-visible) .ideas-transition--scroll .ideas-transition-stage {
+    z-index: 0;
+}
+
+.ideas-transition-texture {
+    position: absolute;
+    z-index: -1;
+    inset: -10% 0;
+    pointer-events: none;
+}
+
+.ideas-transition-texture::before,
+.ideas-transition-texture::after {
+    position: absolute;
+    width: clamp(10rem, 33vw, 32rem);
+    aspect-ratio: 1.35;
+    background: radial-gradient(circle, #20202088 0 1px, transparent 1.55px) 0 0 / 8px 8px;
+    content: "";
+}
+
+.ideas-transition-texture::before {
+    top: 8%;
+    right: -4%;
+    transform: rotate(-12deg);
+    mask-image: linear-gradient(225deg, #000 20%, transparent 85%);
+}
+
+.ideas-transition-texture::after {
+    bottom: 4%;
+    left: -5%;
+    transform: rotate(-12deg);
+    mask-image: linear-gradient(45deg, #000 12%, transparent 88%);
+}
+
+.ideas-transition-print {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 60rem);
+    padding: clamp(3rem, 7vw, 6.25rem) clamp(1.6rem, 7vw, 5rem);
+    text-align: center;
+}
+
+.ideas-transition-plate {
+    position: absolute;
+    inset: 6% 1.5%;
+    z-index: -1;
+}
+
+.ideas-transition-plate--paper {
+    background: var(--portfolio-paper);
+    transform: rotate(3deg);
+    clip-path: polygon(1% 4%, 100% 0, 98% 97%, 0 100%);
+}
+
+.ideas-transition-plate--ink {
+    background: var(--portfolio-ink);
+    transform: rotate(-3deg);
+    clip-path: polygon(1% 0, 100% 4%, 99% 99%, 0 100%);
+}
+
+.ideas-transition-title {
+    margin: 0;
+    font: 700 clamp(2rem, 5.9vw, 4.4rem) / 0.96 "Space Grotesk Variable", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.ideas-transition-title span {
+    display: block;
+}
+
+.ideas-transition-title strong {
+    display: inline-block;
+    margin-top: 0.03em;
+    font-size: clamp(2.75rem, 12.3vw, 8.9rem);
+    font-weight: 700;
+    line-height: 0.98;
+}
+
+.ideas-transition-title .ideas-transition-accent {
+    display: block;
+    width: 72%;
+    height: clamp(0.3rem, 0.75vw, 0.63rem);
+    margin: 0.14em 0 0 auto;
+    background: #f3786a;
+    clip-path: polygon(0 57%, 99% 0, 100% 64%, 1% 100%);
+    transform-origin: left center;
+}
+
+.ideas-transition-title ::selection {
+    background: #f3786a;
+    color: var(--portfolio-ink);
+}
+
+@media (max-width: 36rem) {
+    .ideas-transition-plate {
+        inset-inline: 0;
+    }
+}

@@ -1,0 +1,57 @@
+---
+import './ideas-transition.css';
+---
+
+<section class="ideas-transition" id="ideas" aria-labelledby="ideas-title">
+  <div class="ideas-transition-stage">
+    <div class="ideas-transition-texture" aria-hidden="true"></div>
+    <div class="ideas-transition-print">
+      <span class="ideas-transition-plate ideas-transition-plate--paper" aria-hidden="true"></span>
+      <span class="ideas-transition-plate ideas-transition-plate--ink" aria-hidden="true"></span>
+      <h2 class="ideas-transition-title" id="ideas-title">
+        <span>Las ideas son</span>
+        <strong>increíbles<span class="ideas-transition-accent" aria-hidden="true"></span></strong>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const scene = document.getElementById('ideas');
+  const print = scene?.querySelector('.ideas-transition-print');
+  const paper = print?.querySelector('.ideas-transition-plate--paper');
+  const ink = print?.querySelector('.ideas-transition-plate--ink');
+  const lead = print?.querySelector('.ideas-transition-title > span');
+  const word = print?.querySelector('.ideas-transition-title > strong');
+  const accent = print?.querySelector('.ideas-transition-accent');
+
+  if (scene && print && paper && ink && lead && word && accent) {
+    const motion = gsap.matchMedia();
+
+    motion.add('(prefers-reduced-motion: no-preference) and (min-height: 32rem)', () => {
+      scene.classList.add('ideas-transition--scroll');
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top 65%',
+          end: 'bottom 52%',
+          scrub: 0.22,
+        },
+      })
+        .from(paper, { xPercent: -12, y: 36, rotation: 8, opacity: 0, duration: 0.17, ease: 'power2.out' }, 0.04)
+        .from(ink, { xPercent: 10, y: -22, rotation: 1, opacity: 0, duration: 0.18, ease: 'power2.out' }, 0.1)
+        .from(lead, { y: 18, opacity: 0, duration: 0.11, ease: 'power2.out' }, 0.29)
+        .from(word, { y: 22, opacity: 0, duration: 0.15, ease: 'power2.out' }, 0.36)
+        .from(accent, { scaleX: 0, duration: 0.12, ease: 'power2.out' }, 0.46)
+        .to(print, { y: -30, opacity: 0, duration: 0.22, ease: 'power2.inOut' }, 0.78);
+
+      return () => scene.classList.remove('ideas-transition--scroll');
+    });
+  }
+</script>

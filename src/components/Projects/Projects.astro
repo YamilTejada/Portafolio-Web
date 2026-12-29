@@ -1,0 +1,112 @@
+---
+import './projects.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const projects = [
+  {
+    name: 'SumaqAgro',
+    type: 'Agricultura de precisión',
+    description: 'Plataforma para productores agrícolas del Perú. Participé en la integración de la aplicación web, la API y la base de datos. Permite consultar el estado de los cultivos, gestionar costos por lote y verificar certificados de cosecha mediante un código QR.',
+    technologies: ['Angular', 'TypeScript', 'Spring Boot', 'MySQL'],
+    image: { file: 'sumaqagro.webp', alt: 'Vista satelital de una parcela en Apurímac con indicadores de salud del cultivo', width: 1200, height: 595 },
+    code: 'https://github.com/dymbia-opensource/sumaq-agro-web-app',
+    presentation: { label: 'Ver presentación', url: 'https://sumaqagro-landing-page.pages.dev/' },
+  },
+  {
+    name: 'AeroRoute',
+    type: 'Optimizador de rutas aéreas',
+    description: 'Explora 1 772 aeropuertos y 16 696 rutas en un mapa 3D. Compara el trayecto con menos escalas con el de menor distancia y visualiza la red que conecta los aeropuertos con la menor distancia total.',
+    technologies: ['React', 'Deck.gl', 'FastAPI', 'PostgreSQL'],
+    image: { file: 'aeroroute.webp', alt: 'Mapa de AeroRoute con el trayecto de Lima a Jining calculado por número de escalas', width: 1200, height: 589 },
+    code: 'https://github.com/YamilTejada/AeroRoute',
+  },
+  {
+    name: 'TrashTracker',
+    type: 'EcoLima · Recolección de residuos',
+    description: 'Página web creada para facilitar la participación ciudadana en la recolección de residuos. Incluye un asistente virtual.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: { file: 'TrashTracker.jpg', alt: 'Página de TrashTracker con invitación a reportar y colaborar en la limpieza de Lima', width: 1425, height: 616 },
+    code: 'https://github.com/YamilTejada/TrashTracker',
+    presentation: { label: 'Ver demo', url: 'https://yamiltejada.github.io/TrashTracker/' },
+  },
+  {
+    name: 'EcoDefensores',
+    type: 'Videojuego 2D',
+    description: 'Juego interactivo para generar conciencia sobre el cuidado del medio ambiente. Está desarrollado con Windows Forms y programación orientada a objetos.',
+    technologies: ['C++', 'Windows Forms'],
+    image: { file: 'EcoDefensores.png', alt: 'Portada de EcoDefensores con un paisaje urbano ilustrado en pixel art', width: 1536, height: 1024 },
+    code: 'https://github.com/YamilTejada/EcoDefensores',
+  },
+];
+
+const indexLabel = (value: number) => String(value).padStart(2, '0');
+---
+
+<section class="portfolio-projects" id="proyectos" aria-labelledby="projects-title">
+  <div class="projects-inner">
+    <div class="projects-heading">
+      <h2 id="projects-title">Proyectos<span aria-hidden="true">.</span></h2>
+      <div class="projects-controls" data-project-controls hidden>
+        <button type="button" data-project-step="-1" aria-controls="projects-stage" aria-label="Proyecto anterior">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12H4m6 6-6-6 6-6" /></svg>
+        </button>
+        <span class="projects-counter" aria-hidden="true"><b data-project-count>01</b><span>/</span>{indexLabel(projects.length)}</span>
+        <button type="button" data-project-step="1" aria-controls="projects-stage" aria-label="Proyecto siguiente">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="projects-stage" id="projects-stage">
+      {projects.map((project) => (
+        <article class="projects-slide" data-project-slide>
+          <div class="projects-media">
+            <figure class="projects-shot">
+              <img
+                src={base + '/assets/images/' + project.image.file}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </figure>
+          </div>
+          <div class="projects-info">
+            <div class="projects-name">
+              <h3>{project.name}</h3>
+              <p>{project.type}</p>
+            </div>
+            <div class="projects-details">
+              <p class="projects-description">{project.description}</p>
+              <ul class="projects-technologies" role="list" aria-label="Tecnologías">
+                {project.technologies.map((technology) => <li>{technology}</li>)}
+              </ul>
+              <div class="projects-links">
+                <a href={project.code} target="_blank" rel="noopener" aria-label={'Código de ' + project.name + ' en GitHub'}>Código <span aria-hidden="true"></span></a>
+                {project.presentation && (
+                  <a href={project.presentation.url} target="_blank" rel="noopener">{project.presentation.label} <span aria-hidden="true"></span></a>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="projects-index" data-project-controls role="group" aria-label="Elegir proyecto" hidden>
+      {projects.map((project, index) => (
+        <button type="button" data-project-index={index} data-project-name={project.name} aria-controls="projects-stage" aria-pressed={index === 0 ? 'true' : 'false'}>
+          <span aria-hidden="true">{indexLabel(index + 1)}</span>
+          {project.name}
+        </button>
+      ))}
+    </div>
+    <p class="projects-status" data-project-status role="status"></p>
+  </div>
+</section>
+
+<script>
+  import './projects';
+</script>

@@ -3,17 +3,21 @@ import legacyHtml from '../../index.html?raw';
 import Header from '../components/Header/Header.astro';
 import Hero from '../components/Hero/Hero.astro';
 import About from '../components/About/About.astro';
+import IdeasTransition from '../components/IdeasTransition/IdeasTransition.astro';
+import Projects from '../components/Projects/Projects.astro';
 
 const title = 'Yamil Tejada - Portafolio Web';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const legacyStart = legacyHtml.indexOf('<section id="skills"');
-const legacyEnd = legacyHtml.indexOf('<!-- Scripts -->', legacyStart);
+const skillsStart = legacyHtml.indexOf('<section id="skills"');
+const projectsStart = legacyHtml.indexOf('<section id="proyectos"', skillsStart);
+const certificatesStart = legacyHtml.indexOf('<section id="certificados"', projectsStart);
+const legacyEnd = legacyHtml.indexOf('<!-- Scripts -->', certificatesStart);
 
-if (legacyStart < 0 || legacyEnd < 0) {
+if (skillsStart < 0 || projectsStart < 0 || certificatesStart < 0 || legacyEnd < 0) {
   throw new Error('No se encontraron las secciones del portafolio clásico.');
 }
 
-const legacyContent = legacyHtml.slice(legacyStart, legacyEnd)
+const legacySection = (start: number, end: number) => legacyHtml.slice(start, end)
   .replaceAll(/(src|href)="assets\//g, `$1="${base}/assets/`);
 ---
 
@@ -33,7 +37,10 @@ const legacyContent = legacyHtml.slice(legacyStart, legacyEnd)
     <div class="portfolio-page">
       <Hero />
       <About />
-      <Fragment set:html={legacyContent} />
+      <IdeasTransition />
+      <Projects />
+      <Fragment set:html={legacySection(skillsStart, projectsStart)} />
+      <Fragment set:html={legacySection(certificatesStart, legacyEnd)} />
     </div>
     <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script is:inline src="https://kit.fontawesome.com/40302bbecc.js" crossorigin="anonymous"></script>
