@@ -20,6 +20,7 @@ function typeWriter() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const heading = document.getElementById("typewriter");
+    if (!heading) return;
     let j = 0; 
 
     function loop() {
