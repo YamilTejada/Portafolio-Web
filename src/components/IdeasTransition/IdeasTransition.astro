@@ -6,9 +6,11 @@ import './ideas-transition.css';
   <div class="ideas-transition-stage">
     <div class="ideas-transition-texture" aria-hidden="true"></div>
     <div class="ideas-transition-print">
+      <span class="ideas-transition-plate ideas-transition-plate--paper" aria-hidden="true"></span>
+      <span class="ideas-transition-plate ideas-transition-plate--ink" aria-hidden="true"></span>
       <h2 class="ideas-transition-title" id="ideas-title">
         <span>Las ideas son</span>
-        <strong>increíbles</strong>
+        <strong>increíbles<span class="ideas-transition-accent" aria-hidden="true"></span></strong>
       </h2>
     </div>
   </div>
@@ -22,39 +24,32 @@ import './ideas-transition.css';
 
   const scene = document.getElementById('ideas');
   const print = scene?.querySelector('.ideas-transition-print');
-  const texture = scene?.querySelector('.ideas-transition-texture');
+  const paper = print?.querySelector('.ideas-transition-plate--paper');
+  const ink = print?.querySelector('.ideas-transition-plate--ink');
+  const lead = print?.querySelector('.ideas-transition-title > span');
+  const word = print?.querySelector('.ideas-transition-title > strong');
+  const accent = print?.querySelector('.ideas-transition-accent');
 
-  if (scene && print && texture) {
+  if (scene && print && paper && ink && lead && word && accent) {
     const motion = gsap.matchMedia();
 
     motion.add('(prefers-reduced-motion: no-preference) and (min-height: 32rem)', () => {
       scene.classList.add('ideas-transition--scroll');
 
-      const open = 'polygon(-5% -8%, 105% -8%, 105% 108%, -5% 108%)';
-      const timeline = gsap.timeline({
+      gsap.timeline({
         scrollTrigger: {
           trigger: scene,
-          start: 'top 76%',
-          end: 'bottom 46%',
-          scrub: 0.25,
+          start: 'top 65%',
+          end: 'bottom 52%',
+          scrub: 0.22,
         },
-      });
-
-      timeline
-        .fromTo(texture, { yPercent: -8 }, { yPercent: 8, duration: 1, ease: 'none' }, 0)
-        .fromTo(print,
-          { opacity: 0, y: 24, clipPath: 'polygon(0% 0%, 14% 0%, 0% 100%, 0% 100%)' },
-          { opacity: 1, y: 0, clipPath: open, duration: 0.29, ease: 'power2.out' },
-          0.04,
-        )
-        // Hold the complete title between the opening and closing cuts.
-        .to(print, {
-          opacity: 0,
-          y: 36,
-          clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 86% 100%)',
-          duration: 0.22,
-          ease: 'power2.inOut',
-        }, 0.74);
+      })
+        .from(paper, { xPercent: -12, y: 36, rotation: 8, opacity: 0, duration: 0.17, ease: 'power2.out' }, 0.04)
+        .from(ink, { xPercent: 10, y: -22, rotation: 1, opacity: 0, duration: 0.18, ease: 'power2.out' }, 0.1)
+        .from(lead, { y: 18, opacity: 0, duration: 0.11, ease: 'power2.out' }, 0.29)
+        .from(word, { y: 22, opacity: 0, duration: 0.15, ease: 'power2.out' }, 0.36)
+        .from(accent, { scaleX: 0, duration: 0.12, ease: 'power2.out' }, 0.46)
+        .to(print, { y: -30, opacity: 0, duration: 0.22, ease: 'power2.inOut' }, 0.78);
 
       return () => scene.classList.remove('ideas-transition--scroll');
     });

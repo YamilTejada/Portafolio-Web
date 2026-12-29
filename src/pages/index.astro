@@ -4,6 +4,7 @@ import Header from '../components/Header/Header.astro';
 import Hero from '../components/Hero/Hero.astro';
 import About from '../components/About/About.astro';
 import IdeasTransition from '../components/IdeasTransition/IdeasTransition.astro';
+import Projects from '../components/Projects/Projects.astro';
 
 const title = 'Yamil Tejada - Portafolio Web';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -37,7 +38,7 @@ const legacySection = (start: number, end: number) => legacyHtml.slice(start, en
       <Hero />
       <About />
       <IdeasTransition />
-      <Fragment set:html={legacySection(projectsStart, certificatesStart)} />
+      <Projects />
       <Fragment set:html={legacySection(skillsStart, projectsStart)} />
       <Fragment set:html={legacySection(certificatesStart, legacyEnd)} />
     </div>

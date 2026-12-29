@@ -4,15 +4,16 @@ body:has(.ideas-transition--scroll) {
 }
 
 .ideas-transition {
-    --ideas-stage-height: clamp(20rem, 66svh, 42rem);
+    --ideas-stage-height: 100vh;
+    --ideas-stage-height: 100dvh;
     padding: 0;
-    border-bottom: 4px solid var(--portfolio-ink);
     background: var(--portfolio-vermilion);
     color: var(--portfolio-paper);
 }
 
 .ideas-transition-stage {
     position: relative;
+    background: var(--portfolio-vermilion);
     display: grid;
     align-items: center;
     justify-items: center;
@@ -23,12 +24,18 @@ body:has(.ideas-transition--scroll) {
 }
 
 .ideas-transition--scroll {
-    min-height: calc(var(--ideas-stage-height) + clamp(5rem, 16svh, 10rem));
+    min-height: calc(var(--ideas-stage-height) + clamp(15rem, 55svh, 32rem));
 }
 
 .ideas-transition--scroll .ideas-transition-stage {
     position: sticky;
-    top: var(--portfolio-header-offset);
+    z-index: 1001;
+    top: 0;
+}
+
+/* Keep the navigation visible when it receives keyboard focus. */
+body:has(.portfolio-header :focus-visible) .ideas-transition--scroll .ideas-transition-stage {
+    z-index: 0;
 }
 
 .ideas-transition-texture {
@@ -69,21 +76,19 @@ body:has(.ideas-transition--scroll) {
     text-align: center;
 }
 
-.ideas-transition-print::before,
-.ideas-transition-print::after {
+.ideas-transition-plate {
     position: absolute;
     inset: 6% 1.5%;
     z-index: -1;
-    content: "";
 }
 
-.ideas-transition-print::before {
+.ideas-transition-plate--paper {
     background: var(--portfolio-paper);
     transform: rotate(3deg);
     clip-path: polygon(1% 4%, 100% 0, 98% 97%, 0 100%);
 }
 
-.ideas-transition-print::after {
+.ideas-transition-plate--ink {
     background: var(--portfolio-ink);
     transform: rotate(-3deg);
     clip-path: polygon(1% 0, 100% 4%, 99% 99%, 0 100%);
@@ -107,14 +112,14 @@ body:has(.ideas-transition--scroll) {
     line-height: 0.98;
 }
 
-.ideas-transition-title strong::after {
+.ideas-transition-title .ideas-transition-accent {
     display: block;
     width: 72%;
     height: clamp(0.3rem, 0.75vw, 0.63rem);
     margin: 0.14em 0 0 auto;
     background: #f3786a;
     clip-path: polygon(0 57%, 99% 0, 100% 64%, 1% 100%);
-    content: "";
+    transform-origin: left center;
 }
 
 .ideas-transition-title ::selection {
@@ -123,8 +128,7 @@ body:has(.ideas-transition--scroll) {
 }
 
 @media (max-width: 36rem) {
-    .ideas-transition-print::before,
-    .ideas-transition-print::after {
+    .ideas-transition-plate {
         inset-inline: 0;
     }
 }
