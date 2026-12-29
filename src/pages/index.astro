@@ -1,0 +1,39 @@
+---
+import legacyHtml from '../../index.html?raw';
+import Header from '../components/Header/Header.astro';
+
+const title = 'Yamil Tejada - Portafolio Web';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const legacyStart = legacyHtml.indexOf('<section id="inicio"');
+const legacyEnd = legacyHtml.indexOf('<!-- Scripts -->', legacyStart);
+
+if (legacyStart < 0 || legacyEnd < 0) {
+  throw new Error('No se encontraron las secciones del portafolio clásico.');
+}
+
+const legacyContent = legacyHtml.slice(legacyStart, legacyEnd)
+  .replaceAll(/(src|href)="assets\//g, `$1="${base}/assets/`);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" />
+    <link rel="stylesheet" href={`${base}/assets/css/style.css`} />
+    <link rel="icon" href={`${base}/assets/images/logo.png`} />
+  </head>
+  <body>
+    <Header />
+    <div class="portfolio-page">
+      <Fragment set:html={legacyContent} />
+    </div>
+    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script is:inline src="https://kit.fontawesome.com/40302bbecc.js" crossorigin="anonymous"></script>
+    <script is:inline src={`${base}/assets/js/script.js`}></script>
+    <script is:inline src={`${base}/assets/js/skills.js`} defer></script>
+  </body>
+</html>
