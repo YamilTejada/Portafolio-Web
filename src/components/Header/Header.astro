@@ -1,0 +1,98 @@
+---
+import '@fontsource-variable/space-grotesk';
+import './header.css';
+
+const links = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'skills', label: 'Habilidades' },
+  { id: 'certificados', label: 'Certificaciones' },
+];
+---
+
+<header class="portfolio-header" data-portfolio-header>
+  <div class="portfolio-masthead">
+    <a class="portfolio-signature" href="#inicio" aria-label="Yamil.dev, inicio">
+      <span class="portfolio-mark" aria-hidden="true">Y</span>
+      <span>Yamil<span class="portfolio-signature-dot">.</span>dev</span>
+    </a>
+
+    <button class="portfolio-menu-toggle" type="button" aria-controls="portfolio-navigation" aria-expanded="false" hidden>
+      <span class="portfolio-menu-icon" aria-hidden="true"></span>
+      Menú
+    </button>
+
+    <nav class="portfolio-navigation" id="portfolio-navigation" aria-label="Navegación principal">
+      <ul class="portfolio-links" role="list">
+        {links.map(({ id, label }) => (
+          <li><a href={`#${id}`} aria-current={id === 'inicio' ? 'location' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+      <a class="portfolio-contact-link" href="#contacto">
+        Hablemos
+        <span class="portfolio-contact-arrow" aria-hidden="true"></span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-portfolio-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('.portfolio-menu-toggle');
+  const navigation = header?.querySelector<HTMLElement>('.portfolio-navigation');
+
+  if (header && toggle && navigation) {
+    const desktop = window.matchMedia('(min-width: 900px)');
+    const links = [...header.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')];
+
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      navigation.hidden = !desktop.matches && !open;
+    };
+
+    const selectLink = () => {
+      const hash = window.location.hash || '#inicio';
+      for (const link of links) {
+        if (link.hash === hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+
+    const syncMenu = () => {
+      const restoreFocus = !desktop.matches && navigation.contains(document.activeElement);
+      toggle.hidden = desktop.matches;
+      setMenu(false);
+      if (restoreFocus) toggle.focus();
+    };
+
+    syncMenu();
+    selectLink();
+
+    toggle.addEventListener('click', () => setMenu(navigation.hidden));
+    desktop.addEventListener('change', syncMenu);
+    window.addEventListener('hashchange', selectLink);
+
+    header.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || desktop.matches || navigation.hidden) return;
+
+      setMenu(false);
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+
+    header.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      toggle.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!header.contains(event.target as Node)) setMenu(false);
+    });
+  }
+</script>
