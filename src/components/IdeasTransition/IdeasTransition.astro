@@ -1,0 +1,62 @@
+---
+import './ideas-transition.css';
+---
+
+<section class="ideas-transition" id="ideas" aria-labelledby="ideas-title">
+  <div class="ideas-transition-stage">
+    <div class="ideas-transition-texture" aria-hidden="true"></div>
+    <div class="ideas-transition-print">
+      <h2 class="ideas-transition-title" id="ideas-title">
+        <span>Las ideas son</span>
+        <strong>increíbles</strong>
+      </h2>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const scene = document.getElementById('ideas');
+  const print = scene?.querySelector('.ideas-transition-print');
+  const texture = scene?.querySelector('.ideas-transition-texture');
+
+  if (scene && print && texture) {
+    const motion = gsap.matchMedia();
+
+    motion.add('(prefers-reduced-motion: no-preference) and (min-height: 32rem)', () => {
+      scene.classList.add('ideas-transition--scroll');
+
+      const open = 'polygon(-5% -8%, 105% -8%, 105% 108%, -5% 108%)';
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top 76%',
+          end: 'bottom 46%',
+          scrub: 0.25,
+        },
+      });
+
+      timeline
+        .fromTo(texture, { yPercent: -8 }, { yPercent: 8, duration: 1, ease: 'none' }, 0)
+        .fromTo(print,
+          { opacity: 0, y: 24, clipPath: 'polygon(0% 0%, 14% 0%, 0% 100%, 0% 100%)' },
+          { opacity: 1, y: 0, clipPath: open, duration: 0.29, ease: 'power2.out' },
+          0.04,
+        )
+        // Hold the complete title between the opening and closing cuts.
+        .to(print, {
+          opacity: 0,
+          y: 36,
+          clipPath: 'polygon(100% 0%, 100% 0%, 100% 100%, 86% 100%)',
+          duration: 0.22,
+          ease: 'power2.inOut',
+        }, 0.74);
+
+      return () => scene.classList.remove('ideas-transition--scroll');
+    });
+  }
+</script>
