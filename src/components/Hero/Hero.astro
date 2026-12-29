@@ -12,6 +12,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
 
     <div class="portfolio-hero-art" data-hero-art>
+      <script is:inline>
+        const artwork = document.currentScript?.parentElement;
+        if (artwork && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+            (!location.hash || location.hash === '#inicio')) {
+          artwork.setAttribute('data-intro-pending', '');
+          setTimeout(() => artwork.removeAttribute('data-intro-pending'), 800);
+        }
+      </script>
       <div class="portfolio-hero-screen" aria-hidden="true"></div>
       <div class="portfolio-hero-portrait">
         <img
@@ -44,18 +52,47 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <a class="portfolio-hero-cv" href={`${base}/assets/PDF/CV_Yamil_Tejada.pdf`} download>Descargar CV</a>
       </div>
       <ul class="portfolio-hero-social" role="list" aria-label="Redes profesionales">
-        <li><a href="https://github.com/YamilTejada" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/yamiltejada/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li>
+          <a class="portfolio-hero-social-link" href="https://github.com/YamilTejada" target="_blank" rel="noopener" aria-label="GitHub">
+            <span aria-hidden="true" style={`--social-icon: url('${base}/assets/images/skills/github.svg')`}></span>
+          </a>
+        </li>
+        <li>
+          <a class="portfolio-hero-social-link" href="https://www.linkedin.com/in/yamiltejada/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <span aria-hidden="true" style={`--social-icon: url('${base}/assets/images/skills/linkedin.svg')`}></span>
+          </a>
+        </li>
       </ul>
     </div>
   </div>
 </section>
 
 <script>
+  import { gsap } from 'gsap';
+
   const art = document.querySelector<HTMLElement>('[data-hero-art]');
   const motionPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
   if (art) {
+    const backdrop = art.querySelector('.portfolio-hero-screen');
+    const portrait = art.querySelector('.portfolio-hero-portrait');
+    const fragments = art.querySelectorAll('.portfolio-hero-fragment');
+
+    const introMedia = gsap.matchMedia();
+    introMedia.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!art.hasAttribute('data-intro-pending') || !backdrop || !portrait) return;
+
+      gsap.set([backdrop, portrait, ...fragments], { opacity: 0 });
+      art.removeAttribute('data-intro-pending');
+
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo(backdrop, { scale: 0.96, x: -18 },
+          { opacity: 1, scale: 1, x: 0, duration: 0.42, clearProps: 'opacity,transform' })
+        .fromTo(portrait, { y: 22, rotation: 1 },
+          { opacity: 1, y: 0, rotation: -4, duration: 0.5, clearProps: 'opacity,transform' }, '-=0.15')
+        .to(fragments, { opacity: 1, duration: 0.33, stagger: 0.06, clearProps: 'opacity' }, '-=0.12');
+    });
+
     let bounds: DOMRect | undefined;
 
     const reset = () => {
