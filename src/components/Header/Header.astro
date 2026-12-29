@@ -29,7 +29,10 @@ const links = [
           <li><a href={`#${id}`} aria-current={id === 'inicio' ? 'location' : undefined}>{label}</a></li>
         ))}
       </ul>
-      <a class="gradient-button" href="#contacto">Hablemos</a>
+      <a class="portfolio-contact-link" href="#contacto">
+        Hablemos
+        <span class="portfolio-contact-arrow" aria-hidden="true"></span>
+      </a>
     </nav>
   </div>
 </header>

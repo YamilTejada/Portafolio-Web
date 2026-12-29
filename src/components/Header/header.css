@@ -143,8 +143,66 @@ html:has(.portfolio-header) {
     outline-offset: 3px;
 }
 
-.portfolio-navigation .gradient-button {
+.portfolio-contact-link {
+    --contact-shape: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
     justify-self: start;
+    gap: 1.35rem;
+    min-height: 46px;
+    padding: 0.45rem 1.15rem 0.45rem 1.25rem;
+    isolation: isolate;
+    color: #fff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.portfolio-contact-link::before,
+.portfolio-contact-link::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+}
+
+.portfolio-contact-link::before {
+    background: var(--portfolio-ink);
+    clip-path: var(--contact-shape);
+}
+
+.portfolio-contact-link::after {
+    background: var(--portfolio-vermilion);
+    clip-path: polygon(calc(100% - 37px) 0, 100% 0, calc(100% - 8px) 100%, calc(100% - 45px) 100%);
+    transition: clip-path 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-contact-link:is(:hover, :focus-visible, [aria-current="location"])::after {
+    clip-path: var(--contact-shape);
+}
+
+.portfolio-contact-arrow {
+    position: relative;
+    width: 0.85rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 180ms ease-out;
+}
+
+.portfolio-contact-arrow::after {
+    position: absolute;
+    inset: 50% 0 auto auto;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    content: "";
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.portfolio-contact-link:is(:hover, :focus-visible) .portfolio-contact-arrow {
+    transform: translateX(3px);
 }
 
 @media (max-width: 899px) {
@@ -175,7 +233,13 @@ html:has(.portfolio-header) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .portfolio-links a::before {
+    .portfolio-links a::before,
+    .portfolio-contact-link::after,
+    .portfolio-contact-arrow {
         transition: none;
+    }
+
+    .portfolio-contact-link:is(:hover, :focus-visible) .portfolio-contact-arrow {
+        transform: none;
     }
 }
