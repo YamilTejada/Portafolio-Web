@@ -1,0 +1,47 @@
+---
+import './about.css';
+
+const strengths = ['Autodidacta', 'Trabajo en equipo', 'Comunicación', 'Desarrollo full stack'];
+---
+
+<section class="portfolio-about" id="sobre-mi" aria-labelledby="portfolio-about-title">
+  <div class="portfolio-about-inner">
+    <h2 id="portfolio-about-title">Sobre mí<span aria-hidden="true">.</span></h2>
+
+    <div class="portfolio-about-spread">
+      <div class="portfolio-about-panel">
+        <div class="portfolio-about-bio">
+          <h3>Estudio Ingeniería de Software en la UPC</h3>
+          <p>Tengo 21 años. Me interesa crear aplicaciones web y móviles fáciles de usar y automatizar tareas mediante agentes de inteligencia artificial.</p>
+          <p>Busco mi primera oportunidad profesional. Quiero poner en práctica lo que he aprendido, aportar al equipo y aprender de las personas con las que trabaje.</p>
+        </div>
+
+        <div class="portfolio-about-profile">
+          <h3>Fortalezas</h3>
+          <ul role="list">
+            {strengths.map((strength) => <li>{strength}</li>)}
+          </ul>
+          <dl class="portfolio-about-language">
+            <dt>Inglés</dt>
+            <dd>B2</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const spread = document.querySelector('.portfolio-about-spread');
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (spread && motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      spread.classList.add('portfolio-about-spread--entered');
+      observer.disconnect();
+    }, { threshold: 0.25 });
+
+    observer.observe(spread);
+  }
+</script>
