@@ -1,0 +1,168 @@
+.portfolio-about {
+    --about-rule: #20202030;
+    overflow: clip;
+    padding-block: clamp(3.25rem, 7vw, 6rem);
+    border-bottom: 4px solid var(--portfolio-vermilion);
+    background: var(--portfolio-ink);
+    color: var(--portfolio-paper);
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+
+.portfolio-about-inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.portfolio-about h2 {
+    margin-block: 0 clamp(1.25rem, 3vw, 2.25rem);
+    font: 700 clamp(2.75rem, 7vw, 5.75rem) / 0.98 "Space Grotesk Variable", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.portfolio-about h2 span {
+    color: #f3786a;
+}
+
+.portfolio-about-spread {
+    position: relative;
+    isolation: isolate;
+    margin-inline: clamp(0rem, 4vw - 1rem, 3rem);
+}
+
+.portfolio-about-spread::before,
+.portfolio-about-spread::after {
+    position: absolute;
+    z-index: -1;
+    width: clamp(3rem, 13vw, 10rem);
+    content: "";
+    pointer-events: none;
+}
+
+.portfolio-about-spread::before {
+    top: 1.5rem;
+    left: 0;
+    height: 46%;
+    transform: translateX(-35%) rotate(-12deg);
+    background:
+        radial-gradient(circle, #20202075 0 1px, transparent 1.4px) 0 0 / 7px 7px,
+        var(--portfolio-vermilion);
+}
+
+.portfolio-about-spread::after {
+    right: 0;
+    bottom: 1.5rem;
+    height: 40%;
+    transform: translateX(35%) rotate(12deg);
+    border: 1px solid #f2e8d56b;
+    background: radial-gradient(circle, #f2e8d58c 0 1px, transparent 1.4px) 0 0 / 7px 7px;
+}
+
+.portfolio-about-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    border: 2px solid var(--portfolio-ink);
+    background: var(--portfolio-paper);
+    color: var(--portfolio-ink);
+}
+
+.portfolio-about-bio,
+.portfolio-about-profile {
+    padding: clamp(1.35rem, 4vw, 3.5rem);
+}
+
+.portfolio-about-bio h3 {
+    max-width: 21ch;
+    margin-block: 0 1.15rem;
+    font: 700 clamp(1.65rem, 3.4vw, 3.1rem) / 1.08 "Space Grotesk Variable", system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+.portfolio-about-bio p {
+    max-width: 50ch;
+    margin: 0;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.6;
+}
+
+.portfolio-about-bio p + p {
+    margin-top: 0.85rem;
+}
+
+.portfolio-about-profile {
+    border-inline-start: 1px solid var(--about-rule);
+    background: #e9dcc2;
+}
+
+.portfolio-about-profile h3 {
+    margin-block: 0 0.65rem;
+    font: 700 1.2rem / 1.25 "Space Grotesk Variable", system-ui, sans-serif;
+}
+
+.portfolio-about-profile ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portfolio-about-profile li {
+    border-top: 1px solid var(--about-rule);
+    padding-block: 0.55rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.portfolio-about-language {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0.9rem 0 0;
+    font-weight: 700;
+}
+
+.portfolio-about-language dd {
+    margin: 0;
+    padding: 0.2rem 0.65rem;
+    background: var(--portfolio-ink);
+    color: var(--portfolio-paper);
+    font: 700 1rem / 1.25 "Space Grotesk Variable", system-ui, sans-serif;
+}
+
+.portfolio-about ::selection {
+    background: #f3786a;
+    color: var(--portfolio-ink);
+}
+
+@media (max-width: 42rem) {
+    .portfolio-about-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-about-spread {
+        margin-inline: 0.25rem;
+    }
+
+    .portfolio-about-profile {
+        border-block-start: 1px solid var(--about-rule);
+        border-inline-start: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-about-spread--entered::before {
+        animation: portfolio-about-print-left 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .portfolio-about-spread--entered::after {
+        animation: portfolio-about-print-right 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes portfolio-about-print-left {
+    from { transform: translateX(0) rotate(-3deg); }
+}
+
+@keyframes portfolio-about-print-right {
+    from { transform: translateX(0) rotate(3deg); }
+}
