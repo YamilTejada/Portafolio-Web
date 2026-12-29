@@ -1,10 +1,11 @@
 ---
 import legacyHtml from '../../index.html?raw';
 import Header from '../components/Header/Header.astro';
+import Hero from '../components/Hero/Hero.astro';
 
 const title = 'Yamil Tejada - Portafolio Web';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const legacyStart = legacyHtml.indexOf('<section id="inicio"');
+const legacyStart = legacyHtml.indexOf('<section id="sobre-mi"');
 const legacyEnd = legacyHtml.indexOf('<!-- Scripts -->', legacyStart);
 
 if (legacyStart < 0 || legacyEnd < 0) {
@@ -29,6 +30,7 @@ const legacyContent = legacyHtml.slice(legacyStart, legacyEnd)
   <body>
     <Header />
     <div class="portfolio-page">
+      <Hero />
       <Fragment set:html={legacyContent} />
     </div>
     <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

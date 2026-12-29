@@ -1,0 +1,82 @@
+---
+import '@fontsource-variable/dm-sans';
+import './hero.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="portfolio-hero" id="inicio" aria-labelledby="portfolio-hero-title">
+  <div class="portfolio-hero-grid">
+    <div class="portfolio-hero-title">
+      <h1 id="portfolio-hero-title">Hola, soy <strong>Yamil<span>.</span></strong></h1>
+    </div>
+
+    <div class="portfolio-hero-art" data-hero-art>
+      <div class="portfolio-hero-screen" aria-hidden="true"></div>
+      <div class="portfolio-hero-portrait">
+        <img
+          src={`${base}/assets/images/yamil-tejada.webp`}
+          alt="Retrato de Yamil Tejada"
+          width="820"
+          height="820"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="portfolio-hero-motion" aria-hidden="true">
+        <div class="portfolio-hero-plane portfolio-hero-plane--far">
+          <span class="portfolio-hero-fragment portfolio-hero-fragment--spark"></span>
+          <span class="portfolio-hero-fragment portfolio-hero-fragment--dot"></span>
+        </div>
+        <div class="portfolio-hero-plane portfolio-hero-plane--near">
+          <span class="portfolio-hero-fragment portfolio-hero-fragment--frame"></span>
+          <span class="portfolio-hero-fragment portfolio-hero-fragment--stroke"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-hero-details">
+      <p class="portfolio-hero-role">Desarrollador full stack</p>
+      <p class="portfolio-hero-description">
+        Creo aplicaciones web con Angular y Spring Boot, desarrollo aplicaciones móviles con Flutter y construyo agentes de IA para automatizar tareas.
+      </p>
+      <div class="portfolio-hero-actions">
+        <a class="portfolio-hero-projects" href="#proyectos">Ver proyectos <span aria-hidden="true"></span></a>
+        <a class="portfolio-hero-cv" href={`${base}/assets/PDF/CV_Yamil_Tejada.pdf`} download>Descargar CV</a>
+      </div>
+      <ul class="portfolio-hero-social" role="list" aria-label="Redes profesionales">
+        <li><a href="https://github.com/YamilTejada" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/yamiltejada/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const art = document.querySelector<HTMLElement>('[data-hero-art]');
+  const motionPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  if (art) {
+    let bounds: DOMRect | undefined;
+
+    const reset = () => {
+      bounds = undefined;
+      art.style.removeProperty('--hero-pointer-x');
+      art.style.removeProperty('--hero-pointer-y');
+    };
+
+    art.addEventListener('pointermove', (event) => {
+      if (!motionPointer.matches || event.pointerType === 'touch') return;
+      bounds ??= art.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      art.style.setProperty('--hero-pointer-x', `${x * 28}px`);
+      art.style.setProperty('--hero-pointer-y', `${y * 28}px`);
+    }, { passive: true });
+
+    art.addEventListener('pointerleave', reset);
+    art.addEventListener('pointercancel', reset);
+    window.addEventListener('scroll', reset, { passive: true });
+    window.addEventListener('resize', reset);
+    motionPointer.addEventListener('change', reset);
+  }
+</script>
