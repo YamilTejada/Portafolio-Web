@@ -95,5 +95,5 @@ export function artMask(width: number, height: number) {
 export function cropArt(viewAspect: number, artAspect: number) {
     const width = Math.min(1, viewAspect / artAspect);
     const height = Math.min(1, artAspect / viewAspect);
-    return { width, height, x: (1 - width) * .43, y: (1 - height) * .5 };
+    return { width, height, x: (1 - width) * .43, y: (1 - height) * .36 };
 }

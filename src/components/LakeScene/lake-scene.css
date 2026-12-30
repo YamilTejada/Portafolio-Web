@@ -22,7 +22,7 @@
 
 .lake-poster {
     object-fit: cover;
-    object-position: 43% center;
+    object-position: 43% 36%;
 }
 
 .lake-canvas {
@@ -35,8 +35,7 @@
 }
 
 .lake-scene::before,
-.lake-scene::after,
-.lake-entrance {
+.lake-scene::after {
     position: absolute;
     z-index: 1;
     inset-inline: 0;
@@ -45,17 +44,9 @@
 
 .lake-scene::before {
     top: 0;
-    height: clamp(2.75rem, 6vw, 5.5rem);
-    background: linear-gradient(to bottom, var(--portfolio-paper), #f2e8d5cc 22%, #eedac375 52%, #f2e8d500);
+    height: clamp(2.5rem, 5vw, 5rem);
+    background: linear-gradient(to bottom, var(--portfolio-paper), #f2e8d599 28%, #f2e8d500);
     content: "";
-}
-
-.lake-entrance {
-    top: 0;
-    height: 53%;
-    opacity: 0;
-    transform-origin: top;
-    background: linear-gradient(to bottom, var(--portfolio-paper) 5%, #f2e8d5e8 25%, #ecd3b6a3 54%, #ecd3b647 76%, #ecd3b600);
 }
 
 .lake-scene::after {
