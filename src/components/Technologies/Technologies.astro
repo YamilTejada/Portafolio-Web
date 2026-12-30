@@ -1,0 +1,66 @@
+---
+import { lanes } from './catalog';
+import './technologies.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="portfolio-technologies" id="skills" aria-labelledby="technologies-title">
+  <div class="tech-heading tech-inner">
+    <h2 id="technologies-title">Tecnologías<span aria-hidden="true">.</span></h2>
+    <button class="tech-motion" type="button" data-tech-motion hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+        <path class="tech-icon-pause" d="M6 4h2.5v12H6zm5.5 0H14v12h-2.5z" />
+        <path class="tech-icon-play" d="M6 4l10 6-10 6z" />
+      </svg>
+      <span data-tech-motion-label>Pausar carruseles</span>
+    </button>
+  </div>
+
+  {lanes.map((lane, index) => (
+    <div class="tech-lane" data-tech-lane={index === 0 ? '-1' : '1'}>
+      <h3 class="tech-lane-title tech-inner" id={'technology-lane-' + index}>{lane.label}</h3>
+      <div class="tech-viewport" data-tech-viewport role="group" aria-labelledby={'technology-lane-' + index}>
+        <div class="tech-track">
+          {[false, true].map((copy) => (
+            <ul class:list={['tech-strip', { 'tech-copy': copy }]} role="list" aria-hidden={copy ? 'true' : undefined}>
+              {lane.items.map((item, position) => {
+                const Token = copy ? 'span' : 'button';
+                return (
+                  <li>
+                    <Token
+                      class="tech-token"
+                      type={copy ? undefined : 'button'}
+                      data-tech-id={item.id}
+                      data-tech-position={position}
+                      data-tech-description={copy ? undefined : item.description}
+                      aria-pressed={copy ? undefined : 'false'}
+                      tabindex={copy ? undefined : position === 0 ? 0 : -1}
+                      disabled={copy ? undefined : true}
+                    >
+                      <img src={base + '/assets/images/skills/' + item.id + '.svg'} alt="" width="42" height="42" decoding="async" draggable="false" />
+                      <span>{item.name}</span>
+                    </Token>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      {index === 0 && (
+        <div class="tech-notes tech-inner" data-tech-notes hidden>
+          <div class="tech-note" role="status" aria-atomic="true">
+            <strong data-tech-name>Explora las tecnologías</strong>
+            <p data-tech-description-output>Selecciona un logo para ver su descripción.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  ))}
+</section>
+
+<script>
+  import './technologies';
+</script>
