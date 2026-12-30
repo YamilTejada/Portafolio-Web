@@ -105,63 +105,65 @@ document.addEventListener('DOMContentLoaded', typeWriter);
 
 // 4. Visor de certificados
 const pdfModal = document.getElementById('pdf-modal');
-const pdfFrame = document.getElementById('pdf-frame');
-const pdfTitle = document.getElementById('pdf-title');
-const pdfLink = pdfModal.querySelector('.modal-open-pdf');
-const pdfCloseButton = pdfModal.querySelector('.modal-close');
-let pdfTrigger = null;
+if (pdfModal) {
+    const pdfFrame = document.getElementById('pdf-frame');
+    const pdfTitle = document.getElementById('pdf-title');
+    const pdfLink = pdfModal.querySelector('.modal-open-pdf');
+    const pdfCloseButton = pdfModal.querySelector('.modal-close');
+    let pdfTrigger = null;
 
-function openPdf(trigger) {
-    const title = trigger.querySelector('.cert-title').textContent.trim();
+    function openPdf(trigger) {
+        const title = trigger.querySelector('.cert-title').textContent.trim();
 
-    pdfTrigger = trigger;
-    pdfTitle.textContent = title;
-    pdfFrame.title = `Certificado ${title}`;
-    pdfFrame.src = `${trigger.href}#toolbar=0&view=Fit`;
-    pdfLink.href = trigger.href;
+        pdfTrigger = trigger;
+        pdfTitle.textContent = title;
+        pdfFrame.title = `Certificado ${title}`;
+        pdfFrame.src = `${trigger.href}#toolbar=0&view=Fit`;
+        pdfLink.href = trigger.href;
 
-    document.documentElement.classList.add('pdf-modal-open');
-    pdfModal.showModal();
-    pdfCloseButton.focus({ preventScroll: true });
-}
-
-function closePdf() {
-    if (!pdfModal.open) return;
-
-    pdfModal.close();
-    pdfFrame.removeAttribute('src');
-    pdfLink.removeAttribute('href');
-    document.documentElement.classList.remove('pdf-modal-open');
-    pdfTrigger?.focus({ preventScroll: true });
-    pdfTrigger = null;
-}
-
-document.querySelector('.certificates-grid').addEventListener('click', (event) => {
-    const trigger = event.target.closest('.cert-card');
-    if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || typeof pdfModal.showModal !== 'function') return;
-
-    event.preventDefault();
-    openPdf(trigger);
-});
-
-pdfCloseButton.addEventListener('click', closePdf);
-
-pdfModal.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closePdf();
-});
-
-pdfModal.addEventListener('click', (event) => {
-    if (event.target === pdfModal) closePdf();
-});
-
-pdfModal.addEventListener('keydown', (event) => {
-    if (event.key !== 'Tab') return;
-
-    const boundary = event.shiftKey ? pdfLink : pdfCloseButton;
-    if (document.activeElement === boundary) {
-        event.preventDefault();
-        (event.shiftKey ? pdfCloseButton : pdfLink).focus();
+        document.documentElement.classList.add('pdf-modal-open');
+        pdfModal.showModal();
+        pdfCloseButton.focus({ preventScroll: true });
     }
-});
+
+    function closePdf() {
+        if (!pdfModal.open) return;
+
+        pdfModal.close();
+        pdfFrame.removeAttribute('src');
+        pdfLink.removeAttribute('href');
+        document.documentElement.classList.remove('pdf-modal-open');
+        pdfTrigger?.focus({ preventScroll: true });
+        pdfTrigger = null;
+    }
+
+    document.querySelector('.certificates-grid').addEventListener('click', (event) => {
+        const trigger = event.target.closest('.cert-card');
+        if (!trigger || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || typeof pdfModal.showModal !== 'function') return;
+
+        event.preventDefault();
+        openPdf(trigger);
+    });
+
+    pdfCloseButton.addEventListener('click', closePdf);
+
+    pdfModal.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closePdf();
+    });
+
+    pdfModal.addEventListener('click', (event) => {
+        if (event.target === pdfModal) closePdf();
+    });
+
+    pdfModal.addEventListener('keydown', (event) => {
+        if (event.key !== 'Tab') return;
+
+        const boundary = event.shiftKey ? pdfLink : pdfCloseButton;
+        if (document.activeElement === boundary) {
+            event.preventDefault();
+            (event.shiftKey ? pdfCloseButton : pdfLink).focus();
+        }
+    });
+}

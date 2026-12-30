@@ -1,0 +1,160 @@
+---
+import './certifications.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const colorado = 'University of Colorado Boulder · Coursera';
+const certificates = [
+  { title: 'Google Cybersecurity', issuer: 'Google · Coursera', date: '4 nov 2026', dateTime: '2026-11-04', pdf: 'google-cybersecurity.pdf', image: 'google-cybersecurity.webp', width: 900, height: 696 },
+  { title: 'Python for Everybody', issuer: 'University of Michigan · Coursera', date: '6 jul 2026', dateTime: '2026-07-06', pdf: 'python-for-everybody.pdf', image: 'python-for-everybody.webp', width: 900, height: 696 },
+  { title: 'Scrum Fundamentals Certified', issuer: 'SCRUMstudy', date: '2025', dateTime: '2025', pdf: 'Certificado1.pdf', image: 'Certificado1.jpg', width: 783, height: 604 },
+  { title: 'Relational Database Design', issuer: colorado, date: '2025', dateTime: '2025', pdf: 'Certificado2.pdf', image: 'Certificado2.jpg', width: 784, height: 606 },
+  { title: 'The Structured Query Language (SQL)', issuer: colorado, date: '2025', dateTime: '2025', pdf: 'Certificado3.pdf', image: 'Certificado3.jpg', width: 784, height: 605 },
+  { title: 'Advanced Topics and Future Trends in Database Technologies', issuer: colorado, date: '2025', dateTime: '2025', pdf: 'Certificado4.pdf', image: 'Certificado4.jpg', width: 783, height: 607 },
+  { title: 'Databases for Data Scientists', issuer: colorado, date: '2025', dateTime: '2025', pdf: 'Certificado5.pdf', image: 'Certificado5.jpg', width: 786, height: 607 },
+];
+---
+
+<section class="portfolio-certifications" id="certificados" aria-labelledby="certifications-title">
+  <div class="certifications-inner">
+    <h2 id="certifications-title">Certificaciones<span aria-hidden="true">.</span></h2>
+
+    <div class="certifications-layout">
+      <div class="certification-options" aria-label="Elegir certificado">
+        {certificates.map((certificate, index) => (
+          <a
+            class:list={['certification-option', { 'is-current': index === 0 }]}
+            id={'certification-tab-' + index}
+            href={base + '/assets/PDF/' + certificate.pdf}
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="certification-option-label">
+              <strong>{certificate.title}</strong>
+              <span>{certificate.issuer}</span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+          </a>
+        ))}
+      </div>
+
+      <div class="certification-viewer">
+        {certificates.map((certificate, index) => (
+          <article class="certification-panel" id={'certification-panel-' + index} hidden={index !== 0}>
+            <div class="certification-toolbar">
+              <div>
+                <h3>{certificate.title}</h3>
+                <p>{certificate.issuer} <span aria-hidden="true">/</span> <time datetime={certificate.dateTime}>{certificate.date}</time></p>
+              </div>
+              <a href={base + '/assets/PDF/' + certificate.pdf} target="_blank" rel="noopener">
+                Abrir PDF
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg>
+              </a>
+            </div>
+
+            <div class="certification-stage">
+              <img
+                src={base + '/assets/images/Certificados/' + certificate.image}
+                alt={'Diploma de ' + certificate.title}
+                width={certificate.width}
+                height={certificate.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <p class="certification-feedback" data-preview-error hidden>La vista previa no está disponible. Puedes consultar el documento con «Abrir PDF».</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('.portfolio-certifications');
+  const options = section?.querySelector('.certification-options');
+  const tabs = [...(options?.querySelectorAll<HTMLAnchorElement>('.certification-option') ?? [])];
+  const panels = [...(section?.querySelectorAll<HTMLElement>('.certification-panel') ?? [])];
+
+  if (options && tabs.length && tabs.length === panels.length) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let animation: Animation | undefined;
+
+    const playPreview = (preview: HTMLImageElement) => {
+      if (motion.matches) return;
+      animation = preview.animate(
+        [{ opacity: 0.38, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 290, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+    };
+
+    const select = (index: number) => {
+      if (current === index) return;
+      animation?.cancel();
+      panels[current].hidden = true;
+      tabs[current].setAttribute('aria-selected', 'false');
+      tabs[current].classList.remove('is-current');
+      tabs[current].tabIndex = -1;
+
+      current = index;
+      const panel = panels[index];
+      panel.hidden = false;
+      tabs[index].setAttribute('aria-selected', 'true');
+      tabs[index].classList.add('is-current');
+      tabs[index].tabIndex = 0;
+
+      const preview = panel.querySelector('img');
+      if (preview?.complete && preview.naturalWidth) playPreview(preview);
+    };
+
+    options.setAttribute('role', 'tablist');
+    options.setAttribute('aria-orientation', 'vertical');
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.setAttribute('aria-selected', String(index === 0));
+      tab.tabIndex = index === 0 ? 0 : -1;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+
+      const preview = panel.querySelector('img');
+      const feedback = panel.querySelector<HTMLElement>('[data-preview-error]');
+      if (preview && feedback) {
+        const reportError = () => {
+          preview.hidden = true;
+          feedback.hidden = false;
+        };
+        preview.addEventListener('error', reportError);
+        preview.addEventListener('load', () => {
+          if (index !== 0 && current === index) playPreview(preview);
+        });
+        if (preview.complete && !preview.naturalWidth) reportError();
+      }
+
+      tab.addEventListener('click', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        select(index);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        const next = {
+          ArrowUp: (index - 1 + tabs.length) % tabs.length,
+          ArrowDown: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+          ' ': index,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+
+    motion.addEventListener('change', () => animation?.cancel());
+  }
+</script>

@@ -1,0 +1,213 @@
+.portfolio-certifications {
+    padding-block: clamp(3rem, 7vw, 6rem);
+    border-bottom: 4px solid var(--portfolio-vermilion);
+    background: var(--portfolio-ink);
+    color: var(--portfolio-paper);
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+
+.portfolio-certifications [hidden] {
+    display: none;
+}
+
+.certifications-inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.certifications-inner h2 {
+    margin: 0 0 clamp(1.6rem, 4vw, 3rem);
+    font: 700 clamp(2.15rem, 7vw, 5.5rem) / 1.02 "Space Grotesk Variable", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.certifications-inner h2 span {
+    color: #f3786a;
+}
+
+.certifications-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.6rem);
+}
+
+.certification-options {
+    border-top: 1px solid #f2e8d54d;
+}
+
+.certification-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3.75rem;
+    border-bottom: 1px solid #f2e8d54d;
+    padding: 0.68rem 0.8rem;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.certification-option:hover {
+    background: #f2e8d512;
+}
+
+.certification-option.is-current {
+    background: var(--portfolio-paper);
+    color: var(--portfolio-ink);
+}
+
+.certification-option-label {
+    display: grid;
+    row-gap: 0.3rem;
+}
+
+.certification-option-label strong {
+    font: 700 clamp(0.95rem, 1.6vw, 1.15rem) / 1.14 "Space Grotesk Variable", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.certification-option-label span {
+    color: #d5c9b3;
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+.certification-option.is-current .certification-option-label span {
+    color: #70493b;
+}
+
+.certification-option svg,
+.certification-toolbar a svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.certification-option.is-current svg {
+    color: #96362b;
+}
+
+.certification-panel {
+    background: var(--portfolio-paper);
+    color: var(--portfolio-ink);
+}
+
+.certification-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem 1rem;
+    min-height: 5rem;
+    padding: 0.9rem clamp(0.8rem, 2vw, 1.35rem);
+}
+
+.certification-toolbar > div {
+    flex: 1 1 12rem;
+}
+
+.certification-toolbar h3 {
+    font: 700 clamp(1.05rem, 2vw, 1.55rem) / 1.13 "Space Grotesk Variable", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.certification-toolbar p {
+    margin-top: 0.28rem;
+    color: #654d41;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.certification-toolbar p span {
+    margin-inline: 0.2rem;
+}
+
+.certification-toolbar a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    background: var(--portfolio-ink);
+    color: var(--portfolio-paper);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 180ms ease;
+    white-space: nowrap;
+}
+
+.certification-toolbar a:hover {
+    background: #96362b;
+}
+
+.certification-stage {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    aspect-ratio: 1.47;
+    padding: clamp(0.5rem, 2.2vw, 1.5rem);
+    border-top: 1px solid #20202030;
+    background: #ddceb2;
+}
+
+.certification-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.certification-feedback {
+    max-width: 35ch;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.certification-option:focus-visible,
+.certification-panel:focus-visible {
+    outline: 2px solid #f3786a;
+    outline-offset: -3px;
+}
+
+.certification-toolbar a:focus-visible {
+    outline: 2px solid #96362b;
+    outline-offset: 2px;
+}
+
+.portfolio-certifications ::selection {
+    background: #f3786a;
+    color: var(--portfolio-ink);
+}
+
+@media (max-width: 54rem) {
+    .certifications-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .certification-options[role="tablist"] {
+        max-height: clamp(10rem, 27svh, 15rem);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #b4a994 var(--portfolio-ink);
+    }
+
+    .certification-option svg {
+        transform: rotate(90deg);
+    }
+
+    .certification-stage {
+        aspect-ratio: 1.33;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .certification-option,
+    .certification-toolbar a {
+        transition: none;
+    }
+}
