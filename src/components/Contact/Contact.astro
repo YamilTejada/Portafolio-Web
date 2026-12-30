@@ -1,0 +1,47 @@
+---
+import './contact.css';
+
+const fields = [
+  { name: 'name', label: 'Nombre', type: 'text' },
+  { name: 'email', label: 'Correo electrónico', type: 'email' },
+  { name: 'message', label: 'Mensaje', type: 'textarea' },
+] as const;
+---
+
+<section class="portfolio-contact" id="contacto" aria-labelledby="contact-title">
+  <div class="contact-inner">
+    <header class="contact-heading">
+      <h2 id="contact-title">Hablemos<span aria-hidden="true">.</span></h2>
+      <p>¿Tienes un proyecto o una oportunidad en mente? Cuéntame.</p>
+    </header>
+
+    <div class="contact-sheet">
+      <form class="contact-form" data-contact-form action="https://formspree.io/f/xqezagjz" method="POST">
+        <div class="contact-fields">
+          {fields.map(({ name, label, type }) => (
+            <div class:list={['contact-field', { 'contact-message': type === 'textarea' }]}>
+              <label for={'contact-' + name}>{label}</label>
+              {type === 'textarea' ? (
+                <textarea id={'contact-' + name} name={name} rows="5" aria-describedby={'contact-' + name + '-error'} required></textarea>
+              ) : (
+                <input id={'contact-' + name} name={name} type={type} autocomplete={name} aria-describedby={'contact-' + name + '-error'} required />
+              )}
+              <p id={'contact-' + name + '-error'} class="contact-error" hidden></p>
+            </div>
+          ))}
+        </div>
+        <div class="contact-actions">
+          <button type="submit">
+            <span data-contact-submit-label>Enviar mensaje</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+          </button>
+          <p class="contact-status" data-contact-status role="status" aria-atomic="true"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './contact-form';
+</script>

@@ -1,0 +1,197 @@
+.portfolio-contact {
+    overflow: clip;
+    padding-block: clamp(3.75rem, 8vw, 7rem);
+    border-bottom: 4px solid var(--portfolio-ink);
+    background: var(--portfolio-paper);
+    color: var(--portfolio-ink);
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+
+.contact-inner {
+    width: min(100%, 55rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5vw, 3rem);
+}
+
+.contact-heading {
+    margin-bottom: clamp(1.65rem, 4vw, 3rem);
+    text-align: center;
+}
+
+.contact-heading h2 {
+    margin: 0;
+    font: 700 clamp(3.5rem, 9vw, 6rem) / 0.95 "Space Grotesk Variable", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.contact-heading h2 span {
+    color: #a33429;
+}
+
+.contact-heading p {
+    margin-top: 0.8rem;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.45;
+}
+
+.contact-sheet {
+    position: relative;
+    isolation: isolate;
+}
+
+.contact-sheet::before {
+    position: absolute;
+    z-index: -1;
+    inset: 5% -2%;
+    background: var(--portfolio-vermilion);
+    clip-path: polygon(1% 7%, 100% 0, 98% 100%, 0 96%);
+    transform: rotate(-2.5deg);
+    content: "";
+}
+
+.contact-form {
+    padding: clamp(1.15rem, 4vw, 2.75rem);
+    color: var(--portfolio-paper);
+    background: var(--portfolio-ink);
+}
+
+.contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2.5vw, 1.45rem);
+}
+
+.contact-message {
+    grid-column: 1 / -1;
+}
+
+.contact-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.contact-field :is(input, textarea) {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #f2e8d563;
+    border-radius: 0;
+    background: #f2e8d510;
+    color: var(--portfolio-paper);
+    font: inherit;
+    line-height: 1.45;
+    transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.contact-field textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.contact-field :is(input, textarea):focus {
+    outline: 2px solid #f3786a;
+    outline-offset: 2px;
+    border-color: #f3786a;
+    background: #f2e8d51c;
+}
+
+.contact-field [aria-invalid="true"] {
+    border-color: #ffab9f;
+}
+
+.contact-error {
+    margin-top: 0.35rem;
+    color: #ffb6ab;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    margin-top: 1.25rem;
+}
+
+.contact-actions button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background: var(--portfolio-paper);
+    color: var(--portfolio-ink);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+
+.contact-actions button:hover:not(:disabled) {
+    background: #f9a79d;
+}
+
+.contact-actions button:focus-visible {
+    outline: 2px solid #f3786a;
+    outline-offset: 3px;
+}
+
+.contact-actions button:disabled {
+    opacity: 0.75;
+    cursor: wait;
+}
+
+.contact-actions svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    transition: transform 180ms ease;
+}
+
+.contact-actions button:hover:not(:disabled) svg {
+    transform: translateX(3px);
+}
+
+.contact-status {
+    flex: 1 1 14rem;
+    font-size: 0.93rem;
+    line-height: 1.4;
+}
+
+.contact-status:empty {
+    flex: 0 0 0;
+}
+
+.contact-form[data-state="error"] .contact-status {
+    color: #ffb6ab;
+}
+
+.contact-form[data-state="success"] .contact-status {
+    color: #c5ebca;
+}
+
+.portfolio-contact ::selection {
+    background: #f3786a;
+    color: var(--portfolio-ink);
+}
+
+@media (max-width: 40rem) {
+    .contact-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-field :is(input, textarea),
+    .contact-actions button,
+    .contact-actions svg {
+        transition: none;
+    }
+
+    .contact-actions button:hover:not(:disabled) svg {
+        transform: none;
+    }
+}

@@ -7,13 +7,14 @@ import IdeasTransition from '../components/IdeasTransition/IdeasTransition.astro
 import Projects from '../components/Projects/Projects.astro';
 import Technologies from '../components/Technologies/Technologies.astro';
 import Certifications from '../components/Certifications/Certifications.astro';
+import Contact from '../components/Contact/Contact.astro';
 
 const title = 'Yamil Tejada - Portafolio Web';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const contactStart = legacyHtml.indexOf('<section id="contacto"');
-const legacyEnd = legacyHtml.indexOf('<dialog id="pdf-modal"', contactStart);
+const footerStart = legacyHtml.indexOf('<footer>');
+const legacyEnd = legacyHtml.indexOf('<dialog id="pdf-modal"', footerStart);
 
-if (contactStart < 0 || legacyEnd < 0) {
+if (footerStart < 0 || legacyEnd < 0) {
   throw new Error('No se encontraron las secciones del portafolio clásico.');
 }
 
@@ -27,7 +28,6 @@ const legacySection = (start: number, end: number) => legacyHtml.slice(start, en
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" />
     <link rel="stylesheet" href={`${base}/assets/css/style.css`} />
     <link rel="icon" href={`${base}/assets/images/logo.png`} />
@@ -41,10 +41,8 @@ const legacySection = (start: number, end: number) => legacyHtml.slice(start, en
       <Projects />
       <Technologies />
       <Certifications />
-      <Fragment set:html={legacySection(contactStart, legacyEnd)} />
+      <Contact />
+      <Fragment set:html={legacySection(footerStart, legacyEnd)} />
     </div>
-    <script is:inline src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script is:inline src="https://kit.fontawesome.com/40302bbecc.js" crossorigin="anonymous"></script>
-    <script is:inline src={`${base}/assets/js/script.js`}></script>
   </body>
 </html>
