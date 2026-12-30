@@ -1,0 +1,33 @@
+---
+import './lake-scene.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="lake-scene" id="escena-final" aria-labelledby="lake-title">
+  <h2 class="lake-visually-hidden" id="lake-title">Atardecer en el lago</h2>
+  <img
+    class="lake-poster"
+    data-lake-poster
+    src={base + '/assets/images/lago-sombrero-de-paja.webp'}
+    alt="Un viajero con sombrero de paja contempla el reflejo del sol desde una orilla rocosa."
+    width="1672"
+    height="941"
+    loading="lazy"
+    decoding="async"
+  />
+  <canvas class="lake-canvas" data-lake-canvas aria-hidden="true"></canvas>
+  <button class="lake-sun" type="button" data-lake-sun hidden aria-label="Iluminar el sol"></button>
+
+  <div class="lake-tools" data-lake-tools hidden>
+    <p data-lake-hint>Toca el lago o el sol.</p>
+    <div class="lake-actions">
+      <button type="button" data-lake-ripple>Crear onda</button>
+      <button type="button" data-lake-pause>Pausar escena</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './lake-scene';
+</script>

@@ -8,6 +8,7 @@ import Projects from '../components/Projects/Projects.astro';
 import Technologies from '../components/Technologies/Technologies.astro';
 import Certifications from '../components/Certifications/Certifications.astro';
 import Contact from '../components/Contact/Contact.astro';
+import LakeScene from '../components/LakeScene/LakeScene.astro';
 
 const title = 'Yamil Tejada - Portafolio Web';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -42,6 +43,7 @@ const legacySection = (start: number, end: number) => legacyHtml.slice(start, en
       <Technologies />
       <Certifications />
       <Contact />
+      <LakeScene />
       <Fragment set:html={legacySection(footerStart, legacyEnd)} />
     </div>
   </body>

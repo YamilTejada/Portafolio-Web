@@ -2,7 +2,7 @@
     --projects-rule: #f2e8d550;
     --projects-media-width: 61%;
     --projects-screen: #151515;
-    background: var(--portfolio-ink);
+    background: var(--portfolio-lake);
     color: var(--portfolio-paper);
     padding-block: clamp(3.25rem, 7vw, 6rem);
     font-family: "DM Sans Variable", system-ui, sans-serif;
@@ -30,7 +30,7 @@
 }
 
 .projects-heading h2 span {
-    color: #f3786a;
+    color: var(--portfolio-gold);
 }
 
 .projects-controls {
@@ -90,7 +90,7 @@
 }
 
 .projects-counter b {
-    color: #f3786a;
+    color: var(--portfolio-paper);
     font-size: 1.12em;
 }
 
@@ -180,7 +180,7 @@
 
 .projects-name p {
     margin-top: 0.3rem;
-    color: #96362b;
+    color: var(--portfolio-vermilion);
     font-weight: 750;
     line-height: 1.3;
 }
@@ -231,7 +231,7 @@
 .projects-links a:hover {
     text-decoration: underline;
     text-underline-offset: 0.23em;
-    text-decoration-color: #96362b;
+    text-decoration-color: var(--portfolio-vermilion);
 }
 
 .projects-links a span {
@@ -269,8 +269,8 @@
 }
 
 .projects-index button:is(:hover, :focus-visible, [aria-pressed="true"]) {
-    color: #f99a8f;
-    border-color: #f3786a;
+    color: var(--portfolio-paper);
+    border-color: var(--portfolio-gold);
 }
 
 .projects-index button[aria-pressed="true"] span {
@@ -297,7 +297,7 @@
 }
 
 .portfolio-projects ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 

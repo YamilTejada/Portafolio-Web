@@ -2,7 +2,6 @@
     --about-rule: #20202030;
     overflow: clip;
     padding-block: clamp(3.25rem, 7vw, 6rem);
-    border-bottom: 4px solid var(--portfolio-vermilion);
     background: var(--portfolio-ink);
     color: var(--portfolio-paper);
     font-family: "DM Sans Variable", system-ui, sans-serif;
@@ -21,7 +20,7 @@
 }
 
 .portfolio-about h2 span {
-    color: #f3786a;
+    color: var(--portfolio-gold);
 }
 
 .portfolio-about-spread {
@@ -130,7 +129,7 @@
 }
 
 .portfolio-about ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 
