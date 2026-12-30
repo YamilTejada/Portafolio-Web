@@ -1,0 +1,184 @@
+.lake-scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    height: clamp(29rem, 74svh, 55rem);
+    padding: 0;
+    overflow: clip;
+    background: #294b59;
+    color: var(--portfolio-paper);
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+
+.lake-poster,
+.lake-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lake-poster {
+    object-fit: cover;
+    object-position: 43% center;
+}
+
+.lake-canvas {
+    visibility: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+
+.lake-is-ready .lake-canvas {
+    visibility: visible;
+}
+
+.lake-scene::before,
+.lake-scene::after,
+.lake-entrance {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    pointer-events: none;
+}
+
+.lake-scene::before {
+    top: 0;
+    height: clamp(2.75rem, 6vw, 5.5rem);
+    background: linear-gradient(to bottom, var(--portfolio-paper), #f2e8d5cc 22%, #eedac375 52%, #f2e8d500);
+    content: "";
+}
+
+.lake-entrance {
+    top: 0;
+    height: 53%;
+    opacity: 0;
+    transform-origin: top;
+    background: linear-gradient(to bottom, var(--portfolio-paper) 5%, #f2e8d5e8 25%, #ecd3b6a3 54%, #ecd3b647 76%, #ecd3b600);
+}
+
+.lake-scene::after {
+    bottom: 0;
+    height: clamp(5rem, 10vw, 10rem);
+    background: linear-gradient(to bottom, #f2e8d500, #e4cba93a 31%, #e9d7bda3 58%, #f2e8d5ed 82%, var(--portfolio-paper) 100%);
+    content: "";
+}
+
+.portfolio-page .lake-scene ~ footer {
+    border: 0;
+    border-image: none;
+    background: var(--portfolio-paper);
+    color: #604c40;
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+}
+
+.portfolio-page .lake-scene ~ footer :is(.footer-name, .footer-top) {
+    color: var(--portfolio-ink);
+}
+
+.portfolio-page .lake-scene ~ footer .footer-top span {
+    color: #96362b;
+}
+
+.portfolio-page .lake-scene ~ footer .footer-top:focus-visible {
+    outline: 2px solid #96362b;
+    outline-offset: 4px;
+}
+
+.portfolio-page .lake-scene ~ footer .footer-top:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.lake-sun {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.lake-tools {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    justify-self: center;
+    width: min(100%, 1200px);
+    gap: 0.55rem 1rem;
+    padding: clamp(0.7rem, 2.3vw, 1.45rem) clamp(1rem, 3vw, 2rem);
+    pointer-events: none;
+}
+
+.lake-tools p {
+    padding: 0.35rem 0.6rem;
+    background: #101923;
+    color: #fff3de;
+    font-size: 0.86rem;
+    line-height: 1.3;
+}
+
+.lake-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.lake-actions button {
+    min-height: 44px;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #fff3de80;
+    background: #101923;
+    color: #fff3de;
+    font: 680 0.84rem / 1.2 "DM Sans Variable", system-ui, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.lake-actions button:hover:not(:disabled) {
+    background: #fff3de;
+    color: #101923;
+}
+
+.lake-scene button:focus-visible {
+    outline: 2px solid #fff3de;
+    outline-offset: 4px;
+}
+
+.lake-scene button:disabled {
+    opacity: 0.72;
+    cursor: default;
+}
+
+.lake-scene [hidden] {
+    display: none;
+}
+
+.lake-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+    .lake-scene {
+        height: min(125vw, 72svh);
+    }
+
+    .lake-tools {
+        align-items: start;
+        flex-direction: column;
+    }
+}

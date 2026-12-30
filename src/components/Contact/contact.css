@@ -1,7 +1,6 @@
 .portfolio-contact {
     overflow: clip;
     padding-block: clamp(3.75rem, 8vw, 7rem);
-    border-bottom: 4px solid var(--portfolio-ink);
     background: var(--portfolio-paper);
     color: var(--portfolio-ink);
     font-family: "DM Sans Variable", system-ui, sans-serif;
