@@ -24,7 +24,7 @@
 }
 
 .contact-heading h2 span {
-    color: #a33429;
+    color: var(--portfolio-vermilion);
 }
 
 .contact-heading p {
@@ -90,9 +90,9 @@
 }
 
 .contact-field :is(input, textarea):focus {
-    outline: 2px solid #f3786a;
+    outline: 2px solid var(--portfolio-gold);
     outline-offset: 2px;
-    border-color: #f3786a;
+    border-color: var(--portfolio-gold);
     background: #f2e8d51c;
 }
 
@@ -131,11 +131,11 @@
 }
 
 .contact-actions button:hover:not(:disabled) {
-    background: #f9a79d;
+    background: var(--portfolio-gold);
 }
 
 .contact-actions button:focus-visible {
-    outline: 2px solid #f3786a;
+    outline: 2px solid var(--portfolio-gold);
     outline-offset: 3px;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .portfolio-contact ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 

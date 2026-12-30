@@ -1,9 +1,8 @@
 .portfolio-technologies {
     --tech-border: #20202042;
-    --tech-accent: #96362b;
+    --tech-accent: var(--portfolio-vermilion);
     overflow: clip;
     padding-block: clamp(3rem, 7vw, 6rem);
-    border-block: 4px solid var(--portfolio-ink);
     background: var(--portfolio-paper);
     color: var(--portfolio-ink);
     font-family: "DM Sans Variable", system-ui, sans-serif;
@@ -229,7 +228,7 @@
 }
 
 .portfolio-technologies ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 

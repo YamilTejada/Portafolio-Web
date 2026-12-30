@@ -1,6 +1,5 @@
 .portfolio-certifications {
     padding-block: clamp(3rem, 7vw, 6rem);
-    border-bottom: 4px solid var(--portfolio-vermilion);
     background: var(--portfolio-ink);
     color: var(--portfolio-paper);
     font-family: "DM Sans Variable", system-ui, sans-serif;
@@ -23,7 +22,7 @@
 }
 
 .certifications-inner h2 span {
-    color: #f3786a;
+    color: var(--portfolio-gold);
 }
 
 .certifications-layout {
@@ -86,7 +85,7 @@
 }
 
 .certification-option.is-current svg {
-    color: #96362b;
+    color: var(--portfolio-vermilion);
 }
 
 .certification-panel {
@@ -139,7 +138,7 @@
 }
 
 .certification-toolbar a:hover {
-    background: #96362b;
+    background: var(--portfolio-vermilion);
 }
 
 .certification-stage {
@@ -169,17 +168,20 @@
 
 .certification-option:focus-visible,
 .certification-panel:focus-visible {
-    outline: 2px solid #f3786a;
+    outline: 2px solid var(--portfolio-gold);
     outline-offset: -3px;
 }
 
+.certification-option.is-current:focus-visible {
+    outline-color: var(--portfolio-vermilion);
+}
 .certification-toolbar a:focus-visible {
-    outline: 2px solid #96362b;
+    outline: 2px solid var(--portfolio-vermilion);
     outline-offset: 2px;
 }
 
 .portfolio-certifications ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 
@@ -193,7 +195,7 @@
         overflow-y: auto;
         overscroll-behavior-y: contain;
         scrollbar-width: thin;
-        scrollbar-color: #b4a994 var(--portfolio-ink);
+        scrollbar-color: var(--portfolio-gold) var(--portfolio-ink);
     }
 
     .certification-option svg {

@@ -117,13 +117,13 @@ body:has(.portfolio-header :focus-visible) .ideas-transition--scroll .ideas-tran
     width: 72%;
     height: clamp(0.3rem, 0.75vw, 0.63rem);
     margin: 0.14em 0 0 auto;
-    background: #f3786a;
+    background: var(--portfolio-gold);
     clip-path: polygon(0 57%, 99% 0, 100% 64%, 1% 100%);
     transform-origin: left center;
 }
 
 .ideas-transition-title ::selection {
-    background: #f3786a;
+    background: var(--portfolio-gold);
     color: var(--portfolio-ink);
 }
 
